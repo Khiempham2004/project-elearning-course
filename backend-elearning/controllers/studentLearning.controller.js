@@ -393,12 +393,12 @@ const enrollCourse = async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(courseId))
       return res.status(400).json({ message: "Mã khóa học không hợp lệ" });
     const course = await courseModel.findOne({
-      _id: courseId,
-      status: true,
-      $or: [
-        { approvalStatus: "approved" },
-        { approvalStatus: { $exists: false } },
-      ],
+                _id: courseId,
+                status: true,
+                $or: [
+                    { approvalStatus: "approved" },
+                    { approvalStatus: { $exists: false } },
+                ],
     });
     if (!course)
       return res.status(404).json({
@@ -423,26 +423,26 @@ const enrollCourse = async (req, res) => {
     }
     const totalLessons = await Lesson.countDocuments({ courseId });
     const enrollment = await Enrollment.create({
-      studentId: req.user._id,
-      courseId,
-      status: "NotStarted",
-      progress: 0,
-      progressPercentage: 0,
-      completedLessons: 0,
-      totalLessons,
-      lastLessonId: null,
-      enrolledAt: new Date(),
-      completedAt: null,
-    });
+                    studentId: req.user._id,
+                    courseId,
+                    status: "NotStarted",
+                    progress: 0,
+                    progressPercentage: 0,
+                    completedLessons: 0,
+                    totalLessons,
+                    lastLessonId: null,
+                    enrolledAt: new Date(),
+                    completedAt: null,
+        });
     return res
       .status(201)
       .json({ data: enrollment, message: "Đăng ký khóa học thành công" });
-  } catch (error) {
+    } catch (error) {
     if (error.code === 11000)
       return res.status(409).json({ message: "Bạn đã đăng ký khóa học này" });
-    console.error(error);
+        console.error(error);
     return res.status(500).json({ message: "Không thể đăng ký khóa học" });
-  }
+    }
 };
 
 const getCourseLessons = async (req, res) => {

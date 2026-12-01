@@ -45,8 +45,8 @@ const getAllCourse = async (req, res) => {
         if (keyword) {
             const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             filter.$or = ['courseCode', 'courseName', 'category', 'teacherName'].map((field) => ({
-                    [field]: { $regex: escapedKeyword, $options: 'i' },
-                }));
+                [field]: { $regex: escapedKeyword, $options: 'i' },
+            }));
         }
         if (req.user.role === 'teacher') {
             const identity = await teacherIdentity(req.user);
@@ -58,14 +58,16 @@ const getAllCourse = async (req, res) => {
             courseModel.countDocuments(filter),
         ]);
         return res.status(200).json({
-            data: courses,
-            pagination: {
-                page,
-                limit,
-                totalCourses,
-                totalPages: Math.ceil(totalCourses / limit),
-            },
-            message: 'Lấy danh sách khóa học thành công',
+            result: {
+                data: courses,
+                pagination: {
+                    page,
+                    limit,
+                    totalCourses,
+                    totalPages: Math.ceil(totalCourses / limit),
+                },
+                message: 'Lấy danh sách khóa học thành công',
+            }
         });
     } catch (error) {
         console.error(error);

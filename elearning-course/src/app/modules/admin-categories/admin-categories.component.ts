@@ -39,7 +39,7 @@ export class AdminCategoriesComponent implements OnInit {
       .subscribe({
         next: (res) => {
           // Accept both response shapes while older backend instances are still running.
-          const payload = res?.data ? res : res?.result;
+          const payload = res?.result;
           this.categories.set(payload?.data ?? []);
           this.total.set(
             payload?.pagination?.total ?? (payload?.data ?? []).length,

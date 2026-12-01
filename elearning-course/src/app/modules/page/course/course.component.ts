@@ -302,10 +302,11 @@ export class CourseComponent implements OnInit {
       .getAllCourses(this.filterSearch, this.page, this.pageSize)
       .subscribe({
         next: (res: any) => {
-          this.courses = res?.data || [];
+          const payload = res.result;
+          this.courses = payload?.data || [];
           this.listOfCourse = [...this.courses];
           //phan trang lay data
-          this.total = res?.pagination?.totalCourses || 0;
+          this.total = payload?.pagination?.totalCourses || 0;
         },
         error: (err) => {
           this.nzMessage.error('Không thể tải danh sách khóa học');

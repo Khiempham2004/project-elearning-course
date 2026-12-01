@@ -1,5 +1,11 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import {
+  AdminUsersResponse,
+  CreateAdminUser,
+  UpdateAdminUser,
+} from '../../models/admin-users.model';
+import { Observable } from 'rxjs';
 
 interface EnrollmentResponse {
   result: {
@@ -7,7 +13,7 @@ interface EnrollmentResponse {
     pagination: {
       page: number;
       limit: number;
-      keyword : string,
+      keyword: string;
       total: number;
       totalPages: number;
     };
@@ -18,28 +24,28 @@ export class AdminUsersService {
   private readonly api = 'http://localhost:3001/api/admin/users';
   constructor(private readonly http: HttpClient) {}
 
-  list(page: number, limit: number, keyword: string, role: string, status: string) {
+  list(
+    page: number,
+    limit: number,
+    keyword: string = '',
+    role: string = '',
+    status: string = '',
+  ): Observable<AdminUsersResponse> {
     let params = new HttpParams().set('page', page).set('limit', limit);
     if (keyword.trim()) params = params.set('q', keyword.trim());
     if (role) params = params.set('role', role);
-    if (status) params = params.set('status', status);
-    return this.http.get<EnrollmentResponse>(this.api, { 
-      params : {
-        page,
-        limit,
-        keyword,
-        role,
-        status
-      } 
-    });
+    if (status !== '') {
+      params = params.set('status', status);
+    }
+    return this.http.get<AdminUsersResponse>(this.api, { params });
   }
-  create(payload: any) {
+  create(payload: CreateAdminUser): Observable<any> {
     return this.http.post<any>(this.api, payload);
   }
-  update(id: string, payload: any) {
+  update(id: string, payload: UpdateAdminUser): Observable<any> {
     return this.http.put<any>(`${this.api}/${id}`, payload);
   }
-  remove(id: string) {
+  remove(id: string): Observable<any> {
     return this.http.delete<any>(`${this.api}/${id}`);
   }
 }

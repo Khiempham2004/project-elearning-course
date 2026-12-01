@@ -39,9 +39,14 @@ const courseSchema = new mongoose.Schema(
         },
 
         maxStudents: {
-            type: Number
+            type: Number,
+            default : 100
         },
-
+        enrolledCount: {
+            type: Number,
+            default: 0,
+            min: 0,
+        },
         price: {
             type: Number
         },

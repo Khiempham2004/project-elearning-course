@@ -5,6 +5,7 @@ import { AdminEnrollmentsService } from './admin-enrollments.service';
 import { CorusesService } from '../../core/services/coruses.service';
 import { NzPaginationComponent } from 'ng-zorro-antd/pagination';
 import { NzSelectComponent } from 'ng-zorro-antd/select';
+import { AdminEnrollment, EnrollmentStatus } from '../../models/admin-enrolments.model';
 
 @Component({
   selector: 'app-admin-enrollments',
@@ -84,7 +85,7 @@ export class AdminEnrollmentsComponent implements OnInit {
     this.page.set(1);
     this.load();
   }
-  updateStatus(item: any, status: string): void {
+  updateStatus(item: AdminEnrollment, status: EnrollmentStatus): void {
     this.service.update(item._id, { status }).subscribe({
       next: () => this.load(),
       error: (error) =>

@@ -197,3 +197,15 @@ tr:hover {
 .header-course{
     margin-left: 20px;
 }
+
+.search-clear-button{
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    color: #999;
+    pointer-events: auto;
+    &:hover{
+        color: #333;
+    }
+}

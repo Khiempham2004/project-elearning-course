@@ -11,13 +11,21 @@
 }
 
 .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
     width: 270px;
+    height: 100vh;
+    box-sizing: border-box;
     background: #fff;
     border-right: 1px solid #e9ecf3;
     display: flex;
     flex-direction: column;
     padding: 25px 40px 17px;
     flex-shrink: 0;
+    overflow-y: auto;
+    z-index: 1000;
 }
 
 .brand {
@@ -89,6 +97,8 @@ nav a.active,
 .main-content {
     flex: 1;
     min-width: 0;
+    margin-left: 270px;
+    width: calc(100% - 270px);
 }
 
 .topbar {
@@ -119,7 +129,10 @@ nav a.active,
     .sidebar {
         width: 190px;
     }
-
+    .main-content{
+      margin-left: 190px;
+      width: calc(100% - 190px);
+    }
     .topbar {
         padding: 0 20px;
     }

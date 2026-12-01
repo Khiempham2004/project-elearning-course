@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, input, OnInit, ViewChild } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -12,7 +12,7 @@ import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NzModalContentDirective } from 'ng-zorro-antd/modal';
 import { NzTableModule } from 'ng-zorro-antd/table';
 import { NzFormModule } from 'ng-zorro-antd/form';
-import { NzSelectModule } from 'ng-zorro-antd/select';
+import { NzSelectComponent, NzSelectModule } from 'ng-zorro-antd/select';
 import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
 import { DatePipe, NgFor, NgIf } from '@angular/common';
 import { NzInputNumberModule } from 'ng-zorro-antd/input-number';
@@ -54,6 +54,8 @@ import { AuthService } from '../../../core/services/auth.service';
   ],
 })
 export class CourseComponent implements OnInit {
+  @ViewChild('categorySelect') categorySelect!: NzSelectComponent;
+  @ViewChild('levelSelect') levelSelect!: NzSelectComponent;
   tableColumn: DataTableColumn<any>[] = [];
   form: FormGroup;
   courses: any[] = [];
@@ -383,11 +385,9 @@ export class CourseComponent implements OnInit {
   }
 
   handleEdit(item: any) {
-    console.log('item edit :', item);
     this.status = 'EDIT';
     this.courseId = item._id ?? item.id;
     this.isCourse = true;
-
     this.form.enable();
     this.form.reset();
 
@@ -398,8 +398,6 @@ export class CourseComponent implements OnInit {
           console.log('Khong co du lieu khoa hoc');
           return;
         }
-        console.log('course data :', courseData);
-
         if (courseData) {
           this.form.patchValue({
             courseCode: courseData.courseCode,
@@ -496,4 +494,38 @@ export class CourseComponent implements OnInit {
     { label: '15', value: 15 },
     { label: '20', value: 20 },
   ];
+
+  filterOption = (input: string, option: any): boolean => {
+    const label = String(option.nzLabel ?? '');
+    return label.toLowerCase().includes(input.trim().toLowerCase());
+  };
+
+  categorySearch = '';
+  levelSearch = '';
+  onCategorySearch(value: string) {
+    this.categorySearch = value;
+  }
+  clearCategorySearch(event: MouseEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    // Xóa nội dung search bên trong NG-ZORRO
+    this.categorySelect.clearInput();
+    // Giữ focus để tiếp tục nhập
+    this.categorySelect.focus();
+
+    this.categorySearch = '';
+  }
+
+  onLevelSearch(value : string){
+    this.levelSearch = value;
+  }
+  clearLevelCategory(event : MouseEvent){
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.levelSelect.clearInput();
+    this.levelSelect.focus();
+    this.levelSearch = '';
+  }
+
 }

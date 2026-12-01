@@ -1,19 +1,22 @@
 <span class="course-title">QUẢN LÝ KHÓA HỌC</span>
 
-<div style="display: flex;gap: 10px;margin-top: 20px;margin-left: 20px;">
+<div style="display: flex; gap: 10px; margin-top: 20px; margin-left: 20px">
   <input nz-input [(ngModel)]="filterSearch" (keyup.enter)="handleFiterSearch()" placeholder="Tìm kiếm dữ liệu" />
-  <button nz-button nzType="primary" (click)="openModalCourse()">Tạo khóa học</button>
+  <button nz-button nzType="primary" (click)="openModalCourse()">
+    Tạo khóa học
+  </button>
 </div>
-<app-data-table class="header-course" [data]="listOfCourse" [columns]="tableColumn" [scrollX]="'1000px'" [scrollY]="'450px'"
-  (rowClick)="handleRowClick($event)"></app-data-table>
-
+<app-data-table class="header-course" [data]="listOfCourse" [columns]="tableColumn" [scrollX]="'1000px'"
+  [scrollY]="'450px'" (rowClick)="handleRowClick($event)"></app-data-table>
 
 <div class="pagination-course">
   <div>
-    Tổng số : <span style="font-weight: bold;font-size: 16px;"> {{total}} </span> bản ghi
+    Tổng số :
+    <span style="font-weight: bold; font-size: 16px"> {{ total }} </span> bản
+    ghi
   </div>
   <div class="pagination-course">
-    <div style="display: flex;align-items: center; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 10px">
       <span>Hiển thị</span>
       <nz-select class="select-pagination" [(ngModel)]="pageSize" (ngModelChange)="pageSizeChange($event)"
         [nzOptions]="handlePageSize" />
@@ -22,7 +25,6 @@
       (nzPageIndexChange)="pageChange($event)" (nzPageSizeChange)="pageSizeChange($event)" />
   </div>
 </div>
-
 
 <nz-modal [(nzVisible)]="isCourse" [nzTitle]="modalTitleCourse" [nzFooter]="null" nzWidth="800px"
   class="ant-modal-content" (nzOnCancel)="cancelModalCourse()">
@@ -40,7 +42,7 @@
 
         <div nz-col [nzSpan]="12">
           <nz-form-item>
-            <nz-form-label>Tên khóa học</nz-form-label>
+            <nz-form-label nzRequired>Tên khóa học</nz-form-label>
             <nz-form-control nzErrorTip="Tên khóa học là bắt buộc">
               <input nz-input formControlName="courseName" placeholder="Nhập tên khóa học" />
             </nz-form-control>
@@ -50,39 +52,73 @@
         <div nz-col [nzSpan]="12">
           <nz-form-item>
             <nz-form-label>Danh mục</nz-form-label>
-
             <nz-form-control>
-              <nz-select class="w-100" formControlName="category" nzPlaceHolder="Chọn danh mục">
-                @if (form.get('category')?.value && !categoryNames.includes(form.get('category')?.value)) { <nz-option [nzValue]="form.get('category')?.value" [nzLabel]="form.get('category')?.value" /> }
-                @for (category of categoryNames; track category) { <nz-option [nzValue]="category" [nzLabel]="category" /> }
+              <nz-select #categorySelect class="w-100" formControlName="category" nzPlaceHolder="Chọn danh mục"
+                nzAllowClear nzShowSearch [nzFilterOption]="filterOption" (nzOnSearch)="onCategorySearch($event)"
+                [nzSuffixIcon]="categorySearch ? clearCategoryIcon : null">
+                @if (
+                form.get("category")?.value &&
+                !categoryNames.includes(form.get("category")?.value)
+                ) {
+                <nz-option [nzValue]="form.get('category')?.value" [nzLabel]="form.get('category')?.value" />
+                }
+                @for (category of categoryNames; track category) {
+                <nz-option [nzValue]="category" [nzLabel]="category" />
+                }
               </nz-select>
+              <ng-template #clearCategoryIcon>
+                <span nz-icon nzType="close-circle" nzTheme="fill" (mousedown)="$event.preventDefault()"
+                  (click)="clearCategorySearch($event)"></span>
+              </ng-template>
             </nz-form-control>
           </nz-form-item>
         </div>
 
         <div nz-col [nzSpan]="12">
-          <nz-form-item><nz-form-label>Cấp độ</nz-form-label><nz-form-control>
-            <nz-select class="w-100" formControlName="level"><nz-option nzValue="beginner" nzLabel="Cơ bản"/><nz-option nzValue="intermediate" nzLabel="Trung cấp"/><nz-option nzValue="advanced" nzLabel="Nâng cao"/></nz-select>
-          </nz-form-control></nz-form-item>
+          <nz-form-item>
+            <nz-form-label>Cấp độ</nz-form-label>
+            <nz-form-control>
+              <nz-select #levelSelect class="w-100" formControlName="level" nzShowSearch nzAllowClear
+                [nzFilterOption]="filterOption" nzPlaceHolder="Chọn cấp độ" (nzOnSearch)="onLevelSearch($event)"
+                [nzSuffixIcon]="levelSearch ? clearLevelIcon : null">
+                <nz-option nzValue="beginner" nzLabel="Cơ bản" />
+                <nz-option nzValue="intermediate" nzLabel="Trung cấp" />
+                <nz-option nzValue="advanced" nzLabel="Nâng cao" />
+              </nz-select>
+
+              <ng-template #clearLevelIcon>
+                <span nz-icon nzType="close-circle" nzTheme="fill" (mousedown)="$event.preventDefault()"
+                  (click)="clearLevelCategory($event)"></span>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
         </div>
         <div nz-col [nzSpan]="24">
           <nz-form-item><nz-form-label>Mô tả khóa học</nz-form-label><nz-form-control>
-            <textarea nz-input rows="3" formControlName="description" placeholder="Mục tiêu và nội dung khóa học"></textarea>
-          </nz-form-control></nz-form-item>
+              <textarea nz-input rows="3" formControlName="description"
+                placeholder="Mục tiêu và nội dung khóa học"></textarea></nz-form-control></nz-form-item>
         </div>
         <div nz-col [nzSpan]="24">
           <nz-form-item><nz-form-label>Ảnh thumbnail</nz-form-label><nz-form-control>
-            <input type="file" accept="image/*" (change)="uploadThumbnail($event)" [disabled]="status === 'DETAIL'" />
-            @if (form.get('thumbnail')?.value) { <img [src]="form.get('thumbnail')?.value" alt="Xem trước thumbnail" style="display:block;max-width:220px;max-height:130px;margin-top:8px;object-fit:cover;border-radius:8px" /> }
-          </nz-form-control></nz-form-item>
+              <input type="file" accept="image/*" (change)="uploadThumbnail($event)" [disabled]="status === 'DETAIL'" />
+              @if (form.get("thumbnail")?.value) {
+              <img [src]="form.get('thumbnail')?.value" alt="Xem trước thumbnail" style="
+                    display: block;
+                    max-width: 220px;
+                    max-height: 130px;
+                    margin-top: 8px;
+                    object-fit: cover;
+                    border-radius: 8px;
+                  " />
+              }</nz-form-control></nz-form-item>
         </div>
 
         <div nz-col [nzSpan]="12">
           <nz-form-item>
             <nz-form-label nzRequired>Mã giáo viên</nz-form-label>
-
             <nz-form-control>
-              <input nz-input formControlName="teacherId" placeholder="Nhập teacherCode hoặc ID tài khoản" [readonly]="!isAdmin" />
+              <input nz-input formControlName="teacherId" placeholder="Nhập teacherCode hoặc ID tài khoản"
+                [readonly]="!isAdmin" />
             </nz-form-control>
           </nz-form-item>
         </div>
@@ -153,30 +189,43 @@
             <nz-form-label>Trạng thái</nz-form-label>
             <nz-form-control>
               <nz-select class="w-100" formControlName="status" nzPlaceHolder="Chọn trạng thái">
-                <nz-option [nzValue]="true" nzLabel="true">
-                </nz-option>
-                <nz-option [nzValue]="false" nzLabel="false">
-                </nz-option>
+                <nz-option [nzValue]="true" nzLabel="true"> </nz-option>
+                <nz-option [nzValue]="false" nzLabel="false"> </nz-option>
               </nz-select>
             </nz-form-control>
           </nz-form-item>
         </div>
         @if (isAdmin) {
-          <div nz-col [nzSpan]="12">
-            <nz-form-item><nz-form-label>Trạng thái duyệt</nz-form-label><nz-form-control>
-              <nz-select class="w-100" formControlName="approvalStatus"><nz-option nzValue="pending" nzLabel="Chờ duyệt"/><nz-option nzValue="approved" nzLabel="Đã duyệt"/><nz-option nzValue="rejected" nzLabel="Từ chối"/></nz-select>
-            </nz-form-control></nz-form-item>
-          </div>
+        <div nz-col [nzSpan]="12">
+          <nz-form-item><nz-form-label>Trạng thái duyệt</nz-form-label><nz-form-control>
+              <nz-select class="w-100" formControlName="approvalStatus"><nz-option nzValue="pending"
+                  nzLabel="Chờ duyệt" /><nz-option nzValue="approved" nzLabel="Đã duyệt" /><nz-option nzValue="rejected"
+                  nzLabel="Từ chối" /></nz-select> </nz-form-control></nz-form-item>
+        </div>
         } @else {
-          <div nz-col [nzSpan]="12"><nz-form-item><nz-form-label>Trạng thái khóa học</nz-form-label><nz-form-control><nz-select class="w-100" formControlName="approvalStatus"><nz-option nzValue="draft" nzLabel="Bản nháp"/><nz-option nzValue="pending" nzLabel="Gửi admin duyệt"/></nz-select></nz-form-control></nz-form-item></div>
+        <div nz-col [nzSpan]="12">
+          <nz-form-item><nz-form-label>Trạng thái khóa học</nz-form-label><nz-form-control><nz-select class="w-100"
+                formControlName="approvalStatus"><nz-option nzValue="draft" nzLabel="Bản nháp" /><nz-option
+                  nzValue="pending" nzLabel="Gửi admin duyệt" /></nz-select></nz-form-control></nz-form-item>
+        </div>
         }
-        @if (status === 'DETAIL') {
-          <div nz-col [nzSpan]="24" class="course-detail-lessons">
-            <h3>Chương và bài giảng</h3>
-            @for (lesson of detailLessons; track lesson._id) {
-              <article><strong>{{ lesson.section || 'Chương học' }}</strong><span>{{ lesson.title }}</span><small>{{ lesson.contentType === 'video' ? 'Video' : lesson.contentType === 'pdf' ? 'Tài liệu PDF' : 'Nội dung bài học' }}</small></article>
-            } @empty { <p>Khóa học chưa có bài giảng.</p> }
-          </div>
+        @if (status === "DETAIL") {
+        <div nz-col [nzSpan]="24" class="course-detail-lessons">
+          <h3>Chương và bài giảng</h3>
+          @for (lesson of detailLessons; track lesson._id) {
+          <article>
+            <strong>{{ lesson.section || "Chương học" }}</strong><span>{{ lesson.title }}</span><small>{{
+              lesson.contentType === "video"
+              ? "Video"
+              : lesson.contentType === "pdf"
+              ? "Tài liệu PDF"
+              : "Nội dung bài học"
+              }}</small>
+          </article>
+          } @empty {
+          <p>Khóa học chưa có bài giảng.</p>
+          }
+        </div>
         }
       </div>
 

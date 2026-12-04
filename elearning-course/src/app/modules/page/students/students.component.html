@@ -6,19 +6,19 @@
   <button nz-button nzType="primary" (click)="handleCreate()">Tạo học viên</button>
 </div>
 
-<nz-table class="studentTable" #basicTable [nzData]="listOfStudent" [nzFrontPagination]="false" [nzBordered]="true"
-  [nzScroll]="{x:'1000px',y:'490px'}">
+<nz-table class="studentTable" #basicTable [nzData]="listOfStudent" [nzFrontPagination]="false"
+  [nzScroll]="{x:'1300px',y:'480px'}">
   <thead>
     <tr>
-      <th>Mã học viên</th>
-      <th>Họ tên</th>
-      <th>SĐT</th>
-      <th>Email</th>
-      <th>Giới tính</th>
-      <th>Ngày sinh</th>
-      <th>Lớp</th>
-      <th>Trạng thái</th>
-      <th>Hành động</th>
+      <th nzWidth="130px">Mã học viên</th>
+      <th nzWidth="160px">Họ tên</th>
+      <th nzWidth="140px">SĐT</th>
+      <th nzWidth="220px">Email</th>
+      <th nzWidth="100px">Giới tính</th>
+      <th nzWidth="150px">Ngày sinh</th>
+      <th nzWidth="130px">Lớp</th>
+      <th nzWidth="120px">Trạng thái</th>
+      <th nzWidth="120px">Hành động</th>
     </tr>
   </thead>
   <tbody>

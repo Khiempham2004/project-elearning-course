@@ -26,6 +26,22 @@ const authSchema = new mongoose.Schema(
             default: true,
         },
         avatarUrl: { type: String, default: '' },
+        preferences: {
+            type: {
+                theme: { type: String, enum: ['light', 'dark'], default: 'light' },
+                language: { type: String, enum: ['vi', 'en'], default: 'vi' },
+                compactMode: { type: Boolean, default: false },
+                emailNotifications: { type: Boolean, default: true },
+                courseNotifications: { type: Boolean, default: true },
+            },
+            default: () => ({
+                theme: 'light',
+                language: 'vi',
+                compactMode: false,
+                emailNotifications: true,
+                courseNotifications: true,
+            }),
+        },
     },
     {
         timestamps: true

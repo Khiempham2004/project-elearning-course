@@ -242,3 +242,640 @@ tr:not(.ant-table-measure-row) td {
 .course-learning-link { display: inline-block; margin-top: 14px; color: #175cd3; font-weight: 650; text-decoration: none; }
 .course-learning-link:hover { text-decoration: underline; }
 @media(max-width:760px) { .roster-row { grid-template-columns: 1fr 1fr; } .roster-person { grid-column: 1/-1; } .roster-row button { align-self: end; } }
+
+/* ==============================
+   LIGHT MODE
+============================== */
+
+:root {
+  color-scheme: light;
+
+  --bg-primary: #f5f7fb;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+
+  --surface-hover: #f1f5f9;
+
+  --text-primary: #172033;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  --border-color: #e2e8f0;
+
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+
+  --sidebar-bg: #ffffff;
+  --header-bg: #ffffff;
+
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  --success-bg: #dcfce7;
+  --danger-bg: #fee2e2;
+
+  --shadow-color: rgba(15, 23, 42, 0.08);
+}
+
+/* ==============================
+   DARK MODE
+============================== */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #273449;
+
+  --surface-hover: #334155;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-color: #334155;
+
+  --input-bg: #1e293b;
+  --input-border: #475569;
+
+  --sidebar-bg: #111c30;
+  --header-bg: #1e293b;
+
+  --primary-color: #60a5fa;
+  --primary-hover: #3b82f6;
+
+  --success-bg: #123c30;
+  --danger-bg: #451d27;
+
+  --shadow-color: rgba(0, 0, 0, 0.25);
+}
+
+/* ==============================
+   GLOBAL
+============================== */
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+body {
+  margin: 0;
+}
+
+/* Nội dung chính */
+main,
+.page-content,
+.settings-page {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Card và panel */
+.panel,
+.card,
+.stat-card,
+.content-card {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+/* Tiêu đề */
+h1, h2, h3, h4, strong {
+  color: var(--text-primary);
+}
+
+/* Nội dung phụ */
+p, small, label {
+  color: var(--text-secondary);
+}
+
+/* Input và select */
+input,
+select,
+textarea {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--input-border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: var(--sidebar-bg);
+  color: var(--text-primary);
+}
+
+/* Header */
+header {
+  color: var(--text-primary);
+}
+
+/* Bảng */
+table,
+thead,
+tbody,
+tr,
+td,
+th {
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+th {
+  background-color: var(--bg-tertiary);
+}
+
+tr:hover {
+  background-color: var(--surface-hover);
+}
+
+/* Hover */
+button:hover {
+  transition: background-color 0.2s ease;
+}
+
+/* Đường phân cách */
+hr {
+  border-color: var(--border-color);
+}
+
+/* Link */
+a {
+  color: var(--primary-color);
+}
+
+/* =================================
+   LIGHT MODE
+================================= */
+
+:root {
+  color-scheme: light;
+
+  --app-bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-secondary: #f8fafc;
+  --surface-hover: #f1f5f9;
+
+  --text-primary: #172033;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  --border: #e2e8f0;
+
+  --input-bg: #ffffff;
+  --input-text: #172033;
+
+  --sidebar-bg: #ffffff;
+  --header-bg: #ffffff;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+/* =================================
+   DARK MODE
+================================= */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --app-bg: #0f172a;
+  --surface: #1e293b;
+  --surface-secondary: #273449;
+  --surface-hover: #334155;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border: #334155;
+
+  --input-bg: #273449;
+  --input-text: #f1f5f9;
+
+  --sidebar-bg: #111c30;
+  --header-bg: #1e293b;
+
+  --primary: #60a5fa;
+  --primary-hover: #3b82f6;
+
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+body.compact-mode .panel,
+body.compact-mode article,
+body.compact-mode .status-row,
+body.compact-mode .category-row {
+  padding-block: 10px;
+}
+
+:root[data-theme='dark'] .panel,
+:root[data-theme='dark'] .card,
+:root[data-theme='dark'] .stat-grid article,
+:root[data-theme='dark'] .settings-layout,
+:root[data-theme='dark'] table,
+:root[data-theme='dark'] thead,
+:root[data-theme='dark'] .table-wrap,
+:root[data-theme='dark'] .avatar-row,
+:root[data-theme='dark'] .preference-row {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+:root[data-theme='dark'] input,
+:root[data-theme='dark'] select,
+:root[data-theme='dark'] textarea,
+:root[data-theme='dark'] .ant-input,
+:root[data-theme='dark'] .ant-select-selector {
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border-color: var(--border);
+}
+
+:root[data-theme='dark'] h1,
+:root[data-theme='dark'] h2,
+:root[data-theme='dark'] h3,
+:root[data-theme='dark'] h4,
+:root[data-theme='dark'] strong,
+:root[data-theme='dark'] td,
+:root[data-theme='dark'] th,
+:root[data-theme='dark'] label {
+  color: var(--text-primary);
+}
+
+:root[data-theme='dark'] p,
+:root[data-theme='dark'] small,
+:root[data-theme='dark'] span {
+  color: var(--text-secondary);
+}
+
+/* =================================
+   GLOBAL APPLICATION
+================================= */
+
+html,
+body {
+  min-height: 100%;
+  background: var(--app-bg);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--text-primary);
+}
+
+/* Main content */
+
+main,
+.page-content,
+.main-content {
+  background: var(--app-bg);
+  color: var(--text-primary);
+}
+
+/* Header */
+
+.admin-header,
+.header {
+  background: var(--header-bg);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+/* Sidebar */
+
+.admin-sidebar,
+.sidebar {
+  background: var(--sidebar-bg);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+/* Cards */
+
+.card,
+.panel,
+.stat-card,
+.content-card {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* Text */
+
+h1, h2, h3, h4, h5, h6,
+strong {
+  color: var(--text-primary);
+}
+
+p, small, label {
+  color: var(--text-secondary);
+}
+
+/* Input */
+
+input,
+select,
+textarea {
+  background: var(--input-bg);
+  color: var(--input-text);
+  border-color: var(--border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Table */
+
+table {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+th {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+}
+
+td {
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+tr:hover {
+  background: var(--surface-hover);
+}
+
+/* Divider */
+
+hr {
+  border-color: var(--border);
+}
+
+/* Links */
+
+a {
+  color: var(--primary);
+}
+
+/* NG-ZORRO DARK MODE */
+
+:root[data-theme='dark'] {
+  --ant-color-bg-container: #1e293b;
+  --ant-color-bg-elevated: #273449;
+  --ant-color-text: #f1f5f9;
+  --ant-color-text-secondary: #cbd5e1;
+  --ant-color-border: #334155;
+}
+
+/* Modal */
+:root[data-theme='dark'] .ant-modal-content {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+:root[data-theme='dark'] .ant-modal-header {
+  background: var(--surface);
+}
+
+:root[data-theme='dark'] .ant-modal-title,
+:root[data-theme='dark'] .ant-modal-confirm-title,
+:root[data-theme='dark'] .ant-modal-confirm-content {
+  color: var(--text-primary);
+}
+
+/* Dropdown */
+:root[data-theme='dark'] .ant-select-dropdown,
+:root[data-theme='dark'] .ant-dropdown-menu {
+  background: var(--surface);
+}
+
+/* Table */
+:root[data-theme='dark'] .ant-table {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+:root[data-theme='dark'] .ant-table-thead > tr > th {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+:root[data-theme='dark'] .ant-table-tbody > tr > td {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+
+/* =========================
+   LIGHT THEME
+========================= */
+
+:root {
+  color-scheme: light;
+
+  --app-bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-secondary: #f8fafc;
+  --surface-hover: #f1f5f9;
+
+  --text-primary: #172033;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  --border: #e2e8f0;
+
+  --input-bg: #ffffff;
+  --input-text: #172033;
+
+  --sidebar-bg: #ffffff;
+  --header-bg: #ffffff;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+/* =========================
+   DARK THEME
+========================= */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --app-bg: #0b1220;
+  --surface: #172235;
+  --surface-secondary: #1e2b40;
+  --surface-hover: #293950;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border: #334155;
+
+  --input-bg: #1e293b;
+  --input-text: #f1f5f9;
+
+  --sidebar-bg: #111c30;
+  --header-bg: #172235;
+
+  --primary: #60a5fa;
+  --primary-hover: #3b82f6;
+
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   GLOBAL APPLICATION
+========================= */
+
+html,
+body,
+app-root {
+  min-height: 100%;
+  background: var(--app-bg);
+  color: var(--text-primary);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+body {
+  margin: 0;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-shell,
+.main-content {
+  background: var(--app-bg);
+  color: var(--text-primary);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Sidebar */
+
+.sidebar {
+  background: var(--sidebar-bg);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+/* Topbar */
+
+.topbar {
+  background: var(--header-bg);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+/* Card, panel, section */
+
+.panel,
+.card,
+.stat-card,
+.content-card,
+.roster-section,
+.activity-list article {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+/* Text */
+
+h1, h2, h3, h4, h5, h6,
+strong {
+  color: var(--text-primary);
+}
+
+p, small, label {
+  color: var(--text-secondary);
+}
+
+/* Input */
+
+input,
+select,
+textarea {
+  background: var(--input-bg);
+  color: var(--input-text);
+  border-color: var(--border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Table */
+
+table {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+th {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+}
+
+td {
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+tr:hover {
+  background: var(--surface-hover);
+}
+
+/* Divider */
+
+hr {
+  border-color: var(--border);
+}
+
+/* Buttons */
+
+button {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}

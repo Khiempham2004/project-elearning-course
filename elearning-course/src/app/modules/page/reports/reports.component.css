@@ -63,3 +63,72 @@
   .actions,.sidebar,.topbar { display:none !important; }
   .panel,.stat-grid article { box-shadow:none; break-inside:avoid; }
 }
+
+:host-context(:root[data-theme='dark']) .stat-grid article,
+:host-context(:root[data-theme='dark']) .panel {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
+}
+
+:host-context(:root[data-theme='dark']) .page-header p:last-child,
+:host-context(:root[data-theme='dark']) .panel-heading p,
+:host-context(:root[data-theme='dark']) .stat-grid small,
+:host-context(:root[data-theme='dark']) .legend,
+:host-context(:root[data-theme='dark']) .chart-column small,
+:host-context(:root[data-theme='dark']) .status-list > div,
+:host-context(:root[data-theme='dark']) .state-message {
+  color: var(--text-secondary);
+}
+
+:host-context(:root[data-theme='dark']) .stat-grid strong,
+:host-context(:root[data-theme='dark']) .status-list strong,
+:host-context(:root[data-theme='dark']) .category-row strong {
+  color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) .chart {
+  border-color: var(--border);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--surface-secondary) 0,
+    var(--surface-secondary) 43px,
+    var(--border) 44px
+  );
+}
+
+:host-context(:root[data-theme='dark']) .column-value {
+  background: var(--surface-hover);
+  color: var(--primary);
+}
+
+:host-context(:root[data-theme='dark']) .category-track {
+  background: var(--surface-secondary);
+}
+
+:host-context(:root[data-theme='dark']) .status-list > div,
+:host-context(:root[data-theme='dark']) .category-row {
+  border-color: var(--border);
+}
+
+:host-context(:root[data-theme='dark']) .pending-banner {
+  border-color: #854d0e;
+  background: #422006;
+  color: #fde68a;
+}
+
+:host-context(:root[data-theme='dark']) .pending-banner a {
+  color: #fde68a;
+}
+
+:host-context(:root[data-theme='dark']) .error-message {
+  background: #451d27;
+  color: #fecaca;
+}
+
+:host-context(:root[data-theme='dark']) .button.secondary {
+  border-color: var(--border);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+}

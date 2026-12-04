@@ -1,0 +1,479 @@
+:root {
+  color-scheme: light;
+
+  --app-bg: #f5f7fb;
+  --bg-primary: var(--app-bg);
+  --surface: #ffffff;
+  --bg-secondary: var(--surface);
+  --surface-secondary: #f8fafc;
+  --bg-tertiary: var(--surface-secondary);
+  --surface-hover: #f1f5f9;
+  --text-primary: #172033;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --border-color: var(--border);
+  --input-bg: #ffffff;
+  --bg-input: var(--input-bg);
+  --input-text: var(--text-primary);
+  --input-border: #cbd5e1;
+  --bg-card: var(--surface);
+  --bg-hover: var(--surface-hover);
+  --sidebar-bg: #ffffff;
+  --header-bg: #ffffff;
+  --primary: #2563eb;
+  --primary-color: var(--primary);
+  --primary-hover: #1d4ed8;
+  --success-bg: #dcfce7;
+  --danger-bg: #fee2e2;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --shadow-color: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --app-bg: #0b1220;
+  --surface: #172235;
+  --surface-secondary: #1e2b40;
+  --surface-hover: #293950;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --input-bg: #1e293b;
+  --input-text: #f1f5f9;
+  --input-border: #475569;
+  --sidebar-bg: #111c30;
+  --header-bg: #172235;
+  --primary: #60a5fa;
+  --primary-hover: #3b82f6;
+  --success-bg: #123c30;
+  --danger-bg: #451d27;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-color: rgba(0, 0, 0, 0.25);
+}
+
+html,
+body,
+app-root {
+  min-height: 100%;
+  background: var(--app-bg);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  margin: 0;
+}
+
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .app-shell,
+  .student-shell,
+  .teacher-shell,
+  .course-shell,
+  .overview,
+  .page-content,
+  .main-content,
+  .teacher-content,
+  .admin-dashboard,
+  .categories-page,
+  .student-list-page,
+  .settings-page
+) {
+  background-color: var(--app-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  article,
+  .panel,
+  .card,
+  .stat-card,
+  .content-card,
+  [class*='-card'],
+  [class*='-panel'],
+  .table-wrap,
+  .table-wrapper,
+  .table-container,
+  .category-list,
+  .settings-tabs,
+  .avatar-row,
+  .notification-panel,
+  .notification-center .panel,
+  .profile-menu,
+  .sidebar-note
+) {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .topbar,
+  .teacher-topbar,
+  .course-shell > header,
+  .sidebar,
+  .teacher-sidebar
+) {
+  background-color: var(--header-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  strong
+) {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root [class] :is(h1, h2, h3, h4, h5, h6, strong) {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root [class] :is(p, small, label, td, th) {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(input, select, textarea, .ant-input, .ant-select-selector) {
+  background-color: var(--input-bg) !important;
+  color: var(--input-text) !important;
+  border-color: var(--input-border) !important;
+}
+
+:root[data-theme='dark'] app-root :is(input, textarea)::placeholder {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='dark'] app-root option {
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .main-tabs a,
+  .teacher-sidebar a,
+  .settings-tabs button,
+  .brand,
+  .sidebar-label,
+  .sidebar-note strong,
+  .sidebar-note p,
+  .sidebar-footer,
+  .profile-trigger,
+  .icon-button,
+  .account,
+  .account-name,
+  .notification-copy p,
+  .notification-copy time,
+  .notification-heading span,
+  .empty-notifications
+) {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='dark'] app-root .brand-accent {
+  color: var(--primary) !important;
+}
+
+:root[data-theme='dark'] app-root .icon-button:hover {
+  color: var(--primary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .main-tabs a:hover,
+  .main-tabs a.active,
+  .teacher-sidebar a.active,
+  .settings-tabs button.active,
+  .profile-trigger:hover,
+  .profile-trigger[aria-expanded='true']
+) {
+  background-color: var(--surface-hover) !important;
+  color: var(--primary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .notification-heading,
+  .notification-item,
+  .notification-item.unread,
+  .profile-menu a,
+  .profile-menu button
+) {
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .notification-heading h2,
+  .notification-copy p,
+  .notification-item p,
+  .profile-menu a,
+  .profile-menu button
+) {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .notification-item:hover,
+  .profile-menu a:hover
+) {
+  background-color: var(--surface-hover) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .welcome-section,
+  .course-category,
+  .avatar-row,
+  .settings-tabs button.active
+) {
+  background-color: var(--surface-secondary) !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme='dark'] app-root .welcome-section h1,
+:root[data-theme='dark'] app-root .welcome-section p {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(.progress-track, .bar-track) {
+  background-color: var(--surface-secondary) !important;
+  box-shadow: inset 0 0 0 1px var(--border) !important;
+}
+
+:root[data-theme='dark'] app-root :is(table, .ant-table) {
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(th, .ant-table-thead > tr > th) {
+  background: var(--surface-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme='dark'] app-root :is(td, .ant-table-tbody > tr > td) {
+  background: var(--surface) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme='dark'] app-root tr:hover > td {
+  background: var(--surface-hover) !important;
+}
+
+:root[data-theme='dark'] :is(.ant-modal-content, .ant-modal-header, .ant-select-dropdown, .ant-dropdown-menu) {
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+
+:root[data-theme='dark'] :is(.ant-modal-title, .ant-modal-confirm-title, .ant-modal-confirm-content) {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .pagination-course,
+  .pagination,
+  .pagination-footer,
+  .paging-bar,
+  .record-count
+) {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .pagination button,
+  .pagination-footer button
+) {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+:root[data-theme='dark'] app-root :is(
+  .ant-pagination-item,
+  .ant-pagination-prev .ant-pagination-item-link,
+  .ant-pagination-next .ant-pagination-item-link
+) {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root .ant-pagination-item-active {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+:root[data-theme='dark'] app-root .ant-pagination-item-active a {
+  color: #ffffff !important;
+}
+
+:root[data-theme='dark'] app-root .ant-pagination-disabled .ant-pagination-item-link {
+  background: var(--surface-secondary) !important;
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='dark'] app-root .ant-select-selector {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--input-text) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .ant-table,
+  .ant-table-container,
+  .ant-table-cell-fix-left,
+  .ant-table-cell-fix-right,
+  .ant-table-thead > tr > th,
+  .ant-table-tbody > tr > td
+) {
+  border-color: var(--border) !important;
+}
+
+:root[data-theme='dark'] app-root .ant-table-tbody > tr:hover > td {
+  background: var(--surface-hover) !important;
+}
+
+:root[data-theme='dark'] app-root :is(.success-message, .success-message *) {
+  color: #86efac !important;
+}
+
+:root[data-theme='dark'] app-root :is(.error-message, .error-message *) {
+  color: #fecaca !important;
+}
+
+:root[data-theme='dark'] app-root :is(app-admin-users, app-admin-enrollments) :is(
+  .filters input,
+  .filters select,
+  .table-wrap select,
+  .progress-cell input,
+  .lessons
+) {
+  border-color: var(--input-border) !important;
+  background: var(--input-bg) !important;
+  color: var(--input-text) !important;
+}
+
+:root[data-theme='dark'] app-root :is(app-admin-users, app-admin-enrollments) .table-wrap {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+}
+
+:root[data-theme='dark'] app-root :is(app-admin-users, app-admin-enrollments) th {
+  border-color: var(--border) !important;
+  background: var(--surface-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(app-admin-users, app-admin-enrollments) td {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(app-admin-users, app-admin-enrollments) footer button,
+:root[data-theme='dark'] app-root app-admin-users td button:not(.danger),
+:root[data-theme='dark'] app-root app-admin-users .modal-actions > button:not(.primary) {
+  border-color: var(--border) !important;
+  background: var(--surface-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root app-admin-users .danger {
+  border-color: #7f1d1d !important;
+  background: #451d27 !important;
+  color: #fca5a5 !important;
+}
+
+:root[data-theme='dark'] app-root :is(app-login, app-register) .header,
+:root[data-theme='dark'] app-root :is(app-login, app-register) .main-content {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root app-student-layouts :is(
+  .course-section,
+  .curriculum,
+  .lesson-content,
+  .lesson-list,
+  .workspace-header,
+  .empty-state,
+  .loading-state,
+  .search-box,
+  .term-chip,
+  .exam-details,
+  .deadline-row
+) {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow);
+}
+
+:root[data-theme='dark'] app-root app-student-layouts :is(
+  .search-box input,
+  .catalog-filters button:not(.active),
+  .catalog-filters select,
+  .course-picker select,
+  .lesson-list button,
+  .lesson-controls button,
+  .section-toggle
+) {
+  border-color: var(--input-border) !important;
+  background: var(--input-bg) !important;
+  color: var(--input-text) !important;
+}
+
+:root[data-theme='dark'] app-root app-student-layouts .lesson-list button.active,
+:root[data-theme='dark'] app-root app-student-layouts .catalog-filters button.active {
+  border-color: var(--primary) !important;
+  background: var(--surface-hover) !important;
+  color: var(--primary) !important;
+}
+
+:root[data-theme='dark'] app-root app-teacher-dashboard :is(.latest, .quick-actions) {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root app-teacher-dashboard .assignment-note {
+  border-color: #785c22 !important;
+  background: #3d331b !important;
+  color: #fcd34d !important;
+}
+
+:root[data-theme='dark'] app-root app-teacher-lessons .profile-help {
+  border-color: #785c22 !important;
+  background: #3d331b !important;
+  color: #fcd34d !important;
+}
+
+:root[data-theme='dark'] app-root app-teacher-lessons .approval-note {
+  border-color: var(--border) !important;
+  background: var(--surface-secondary) !important;
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='dark'] app-root app-teacher-lessons :is(.error, .notice) {
+  border-color: var(--border) !important;
+  background: var(--surface-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+button {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}

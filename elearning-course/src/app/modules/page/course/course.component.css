@@ -2,7 +2,7 @@
     display: block;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
-    color: #222;
+    color: var(--text-primary);
 }
 
 ::ng-deep .header-course th,
@@ -59,19 +59,19 @@
 
     ::ng-deep .ant-input {
         font-size: 15px;
-        color: #222 !important;
+        color: var(--input-text) !important;
     }
 
     ::ng-deep .ant-input:disabled {
-        color: #222 !important;
-        -webkit-text-fill-color: #222 !important;
-        background-color: #f5f5f5 !important;
+        color: var(--input-text) !important;
+        -webkit-text-fill-color: var(--input-text) !important;
+        background-color: var(--input-bg) !important;
         font-size: 15px;
         opacity: 1 !important;
     }
 
     ::ng-deep .ant-select-disabled .ant-select-selector {
-        color: #222 !important;
+        color: var(--input-text) !important;
         font-weight: 500;
         opacity: 1 !important;
         font-size: 15px;
@@ -79,8 +79,8 @@
 
     ::ng-deep .ant-picker-disabled {
         font-size: 15px;
-        color: #222 !important;
-        -webkit-text-fill-color: #222 !important;
+        color: var(--input-text) !important;
+        -webkit-text-fill-color: var(--input-text) !important;
         font-weight: 500;
     }
 
@@ -120,7 +120,7 @@
 
 .course-title {
     font-size: 22px;
-    color: #087EED;
+    color: var(--primary);
     font-weight: bold;
     margin-left: 20px;
 }
@@ -146,7 +146,7 @@ button {
     gap: 8px;
     margin-top: 16px;
     padding-top: 16px;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid var(--border);
 }
 
 .w-100 {
@@ -178,12 +178,12 @@ tr td {
 }
 
 th {
-    background: #f5f5f5;
+    background: var(--surface-secondary);
     font-weight: bold;
 }
 
 tr:hover {
-    background: #fafafa;
+    background: var(--surface-hover);
 }
 
 .pagination-course {
@@ -203,9 +203,9 @@ tr:hover {
     background: transparent;
     cursor: pointer;
     padding: 0;
-    color: #999;
+    color: var(--text-muted);
     pointer-events: auto;
     &:hover{
-        color: #333;
+        color: var(--text-primary);
     }
 }

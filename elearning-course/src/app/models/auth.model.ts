@@ -11,6 +11,13 @@ export interface AuthUser {
   avatarUrl?: string;
   createdAt?: string;
   updatedAt?: string;
+  preferences?: {
+    theme?: 'light' | 'dark';
+    language?: 'vi' | 'en';
+    compactMode?: boolean;
+    emailNotifications?: boolean;
+    courseNotifications?: boolean;
+  };
 }
 
 // Request đăng ký
@@ -44,6 +51,13 @@ export interface UpdateProfileRequest {
   avatarUrl?: string;
   currentPassword?: string;
   newPassword?: string;
+  preferences?: {
+    theme?: 'light' | 'dark';
+    language?: 'vi' | 'en';
+    compactMode?: boolean;
+    emailNotifications?: boolean;
+    courseNotifications?: boolean;
+  };
 }
 
 export interface UpdateProfileResponse {

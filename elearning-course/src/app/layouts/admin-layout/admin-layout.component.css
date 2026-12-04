@@ -6,8 +6,10 @@
 .app-shell {
     display: flex;
     min-height: 100vh;
-    background: #f7f8fc;
-    color: #172033;
+    /* background: #f7f8fc;
+    color: #172033; */
+    background: var(--app-bg);
+    color: var(--text-primary);
 }
 
 .sidebar {
@@ -18,8 +20,11 @@
     width: 270px;
     height: 100vh;
     box-sizing: border-box;
-    background: #fff;
-    border-right: 1px solid #e9ecf3;
+    /* background: #fff;
+    border-right: 1px solid #e9ecf3; */
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    color: var(--text-primary);
     display: flex;
     flex-direction: column;
     padding: 25px 40px 17px;
@@ -64,7 +69,8 @@ nav,
 
 nav a,
 .sidebar-bottom a {
-    color: #748096;
+    /* color: #748096; */
+    color: var(--text-secondary);
     text-decoration: none;
     font-size: 13px;
     padding: 12px 15px;
@@ -76,11 +82,18 @@ nav a,
 
 nav a.active,
 .sidebar-bottom a.active {
-    background: #eef0ff;
-    color: #5367e9;
+    /* background: #eef0ff;
+    color: #5367e9; */
+    background: var(--surface-hover);
+    color: var(--primary);
     font-weight: 650;
 }
 
+nav a:hover,
+.sidebar-bottom a:hover {
+    background: var(--surface-hover);
+    color: var(--primary);
+}
 .nav-icon {
     font-size: 18px;
     width: 18px;
@@ -103,8 +116,11 @@ nav a.active,
 
 .topbar {
     height: 74px;
-    background: #fff;
-    border-bottom: 1px solid #e9ecf3;
+    /* background: #fff;
+    border-bottom: 1px solid #e9ecf3; */
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
     display: flex;
     align-items: center;
     justify-content: space-between;

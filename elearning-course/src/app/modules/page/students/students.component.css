@@ -1,29 +1,22 @@
 table {
     width: 100%;
     border-collapse: collapse;
-    justify-content: center;
-    display: flex;
 }
 
-tr,
+th,
 td {
-    padding: 10px 12px;
-    justify-content: center;
-    align-items: center;
+    padding: 16px;
     text-align: center;
     vertical-align: middle;
 }
 
 tr th {
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background: #f5f5f5;
+    background: var(--surface-secondary);
     font-weight: bold;
 }
 
 tr:hover {
-    background: #fafafa;
+    background: var(--surface-hover);
 }
 
 .studentTable {
@@ -38,7 +31,6 @@ tr:hover {
 
 h1 {
     font-weight: bold;
-
 }
 
 .student-header {
@@ -128,17 +120,56 @@ button {
 }
 
 .action-cell {
-    width: 100%;
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    margin-top: 20px;
-    gap: 10px;
+    white-space: nowrap;
+}
+
+.action-cell button + button {
+    margin-left: 10px;
 }
 
 .student-code {
     cursor: pointer;
     font-weight: bold;
+}
+
+:host-context(:root[data-theme='dark']) {
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) .student-header {
+    color: var(--primary);
+}
+
+:host-context(:root[data-theme='dark']) .student-pagination {
+    color: var(--text-secondary);
+}
+
+:host-context(:root[data-theme='dark']) .student-code {
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) ::ng-deep .ant-table,
+:host-context(:root[data-theme='dark']) ::ng-deep .ant-table-container,
+:host-context(:root[data-theme='dark']) ::ng-deep .ant-table-content {
+    background: var(--surface);
+}
+
+:host-context(:root[data-theme='dark']) ::ng-deep .ant-table-thead > tr > th {
+    border-color: var(--border);
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) ::ng-deep .ant-table-tbody > tr > td {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) ::ng-deep .ant-table-tbody > tr:hover > td {
+    background: var(--surface-hover);
+}
+
+:host-context(:root[data-theme='dark']) ::ng-deep .ant-table-cell-fix-right {
+    background: var(--surface);
 }

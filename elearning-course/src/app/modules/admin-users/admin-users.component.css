@@ -250,3 +250,61 @@ footer button:disabled {
     font-weight: 600;
     font-size: 16px;
 }
+
+:host-context(:root[data-theme='dark']) {
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) .filters input,
+:host-context(:root[data-theme='dark']) .filters select,
+:host-context(:root[data-theme='dark']) .modal input:not([type="checkbox"]),
+:host-context(:root[data-theme='dark']) .modal select {
+    border-color: var(--input-border);
+    background: var(--input-bg);
+    color: var(--input-text);
+}
+
+:host-context(:root[data-theme='dark']) .table-wrap,
+:host-context(:root[data-theme='dark']) .modal {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) th {
+    border-color: var(--border);
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) td {
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) td button,
+:host-context(:root[data-theme='dark']) footer button,
+:host-context(:root[data-theme='dark']) .modal-actions > button:not(.primary) {
+    border-color: var(--border);
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) .role {
+    background: #1e3a5f;
+    color: #bfdbfe;
+}
+
+:host-context(:root[data-theme='dark']) .danger,
+:host-context(:root[data-theme='dark']) .locked {
+    color: #fca5a5;
+}
+
+:host-context(:root[data-theme='dark']) .modal label {
+    color: var(--text-secondary);
+}
+
+:host-context(:root[data-theme='dark']) .error {
+    background: #451d27;
+    color: #fecaca;
+}

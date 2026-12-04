@@ -186,3 +186,49 @@ footer button:disabled {
 ::ng-deep .ant-select-selector{
     border-radius: 8px !important;
 }
+
+:host-context(:root[data-theme='dark']) {
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) .filters input,
+:host-context(:root[data-theme='dark']) .filters select,
+:host-context(:root[data-theme='dark']) .table-wrap select,
+:host-context(:root[data-theme='dark']) .progress-cell input,
+:host-context(:root[data-theme='dark']) .lessons {
+    border-color: var(--input-border);
+    background: var(--input-bg);
+    color: var(--input-text);
+}
+
+:host-context(:root[data-theme='dark']) .table-wrap {
+    border-color: var(--border);
+    background: var(--surface);
+}
+
+:host-context(:root[data-theme='dark']) th {
+    border-color: var(--border);
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) td {
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) td small,
+:host-context(:root[data-theme='dark']) footer {
+    color: var(--text-secondary);
+}
+
+:host-context(:root[data-theme='dark']) footer button {
+    border-color: var(--border);
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) .error {
+    background: #451d27;
+    color: #fecaca;
+}

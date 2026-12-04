@@ -116,6 +116,7 @@ const login = async (req, res) => {
                 email: user.email,
                 role: user.role,
                 avatarUrl: user.avatarUrl || '',
+                preferences: user.preferences,
             },
         });
     } catch (error) {
@@ -134,6 +135,7 @@ const getProfile = async (req, res) => {
             email: req.user.email,
             role: req.user.role,
             avatarUrl: req.user.avatarUrl || '',
+            preferences: req.user.preferences,
         },
     });
 };
@@ -148,6 +150,17 @@ const updateProfile = async (req, res) => {
 
         const update = { userName, email };
         if (typeof req.body?.avatarUrl === 'string' && req.body.avatarUrl.length <= 6000000) update.avatarUrl = req.body.avatarUrl;
+        if (req.body?.preferences && typeof req.body.preferences === 'object') {
+            const preferenceKeys = ['theme', 'language', 'compactMode', 'emailNotifications', 'courseNotifications'];
+            update.preferences = {};
+            for (const key of preferenceKeys) {
+                if (req.body.preferences[key] !== undefined) {
+                    if (key === 'theme' && ['light', 'dark'].includes(req.body.preferences[key])) update.preferences[key] = req.body.preferences[key];
+                    else if (key === 'language' && ['vi', 'en'].includes(req.body.preferences[key])) update.preferences[key] = req.body.preferences[key];
+                    else if (['compactMode', 'emailNotifications', 'courseNotifications'].includes(key) && typeof req.body.preferences[key] === 'boolean') update.preferences[key] = req.body.preferences[key];
+                }
+            }
+        }
         const { currentPassword, newPassword } = req.body ?? {};
         if (newPassword) {
             if (typeof currentPassword !== "string" || !currentPassword) {
@@ -178,6 +191,7 @@ const updateProfile = async (req, res) => {
                 email: updatedUser.email,
                 role: updatedUser.role,
                 avatarUrl: updatedUser.avatarUrl || '',
+                preferences: updatedUser.preferences,
             },
         });
     } catch (error) {

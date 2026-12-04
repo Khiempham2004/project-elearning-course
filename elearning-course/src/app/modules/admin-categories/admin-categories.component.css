@@ -244,13 +244,15 @@ header p:last-child {
     gap: 10px;
 }
 
-::ng-deep .ant-pagination-item{
+::ng-deep .ant-pagination-item {
     border-radius: 8px !important;
 }
-:host .select-pagination{
+
+:host .select-pagination {
     width: 65px;
 }
-::ng-deep .ant-select-selector{
+
+::ng-deep .ant-select-selector {
     border-radius: 8px !important;
 }
 
@@ -261,4 +263,63 @@ header p:last-child {
         flex-wrap: wrap;
         justify-content: center;
     }
+}
+
+:host-context(:root[data-theme="dark"]) {
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme="dark"]) .category-list,
+:host-context(:root[data-theme="dark"]) .modal {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme="dark"]) header p:last-child,
+:host-context(:root[data-theme="dark"]) .category-list p,
+:host-context(:root[data-theme="dark"]) .empty,
+:host-context(:root[data-theme="dark"]) .pagination,
+:host-context(:root[data-theme="dark"]) .pagination-footer {
+    color: var(--text-secondary);
+}
+
+:host-context(:root[data-theme="dark"]) .category-list article {
+    border-color: var(--border);
+}
+
+:host-context(:root[data-theme="dark"]) .filters input,
+:host-context(:root[data-theme="dark"]) .filters select,
+:host-context(:root[data-theme="dark"]) .modal input:not([type="checkbox"]),
+:host-context(:root[data-theme="dark"]) .modal textarea {
+    border-color: var(--input-border);
+    background: var(--input-bg);
+    color: var(--input-text);
+}
+
+:host-context(:root[data-theme="dark"]) .category-list button,
+:host-context(:root[data-theme="dark"]) .actions button:not(.primary),
+:host-context(:root[data-theme="dark"]) .pagination button {
+    border-color: var(--border);
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+}
+
+:host-context(:root[data-theme="dark"]) .category-list .danger {
+    color: #fca5a5;
+}
+
+:host-context(:root[data-theme="dark"]) .category-list span:not(.off) {
+    background: #123c30;
+    color: #86efac;
+}
+
+:host-context(:root[data-theme="dark"]) .category-list span.off {
+    background: var(--surface-hover);
+    color: var(--text-secondary);
+}
+
+:host-context(:root[data-theme="dark"]) .error {
+    background: #451d27;
+    color: #fecaca;
 }

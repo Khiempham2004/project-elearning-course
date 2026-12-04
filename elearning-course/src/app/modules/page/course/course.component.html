@@ -6,7 +6,7 @@
     Tạo khóa học
   </button>
 </div>
-<app-data-table class="header-course" [data]="listOfCourse" [columns]="tableColumn" [scrollX]="'1000px'"
+<app-data-table class="header-course" [data]="listOfCourse" [columns]="tableColumn" [bordered]="false" [scrollX]="'1000px'"
   [scrollY]="'450px'" (rowClick)="handleRowClick($event)"></app-data-table>
 
 <div class="pagination-course">

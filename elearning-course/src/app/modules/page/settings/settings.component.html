@@ -1,4 +1,108 @@
-<section class="page">
-  <h1>Cài đặt</h1>
-  <p>Cấu hình tài khoản và các tùy chọn hệ thống.</p>
-</section>
+<main class="settings-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">TÀI KHOẢN &amp; HỆ THỐNG</p>
+      <h1>{{ languageService.translate('settingsTitle') }}</h1>
+      <p>{{ languageService.translate('settingsSubtitle') }}</p>
+    </div>
+  </header>
+
+  @if (loading()) { <p class="state-message">Đang tải thông tin tài khoản...</p> }
+  @if (message()) { <p class="success-message" role="status">{{ message() }}</p> }
+  @if (error()) { <p class="error-message" role="alert">{{ error() }}</p> }
+
+  <section class="settings-layout">
+    <nav class="settings-tabs" aria-label="Nhóm cài đặt">
+      <button type="button" [class.active]="activeTab() === 'account'" (click)="setTab('account')">
+        <span>◉</span><span><strong>{{ languageService.translate('profile') }}</strong><small>{{ languageService.translate('profileDesc') }}</small></span>
+      </button>
+      <button type="button" [class.active]="activeTab() === 'preferences'" (click)="setTab('preferences')">
+        <span>⚙</span><span><strong>{{ languageService.translate('preferences') }}</strong><small>{{ languageService.translate('preferencesDesc') }}</small></span>
+      </button>
+      <button type="button" [class.active]="activeTab() === 'security'" (click)="setTab('security')">
+        <span>⌾</span><span><strong>{{ languageService.translate('security') }}</strong><small>{{ languageService.translate('securityDesc') }}</small></span>
+      </button>
+    </nav>
+
+    <div class="settings-content">
+      @if (activeTab() === 'account') {
+        <article class="panel">
+          <div class="panel-heading">
+            <div><h2>Thông tin tài khoản</h2><p>Cập nhật hồ sơ quản trị viên</p></div>
+          </div>
+          <div class="avatar-row">
+            <div class="avatar-preview">
+              @if (avatarUrl) { <img [src]="avatarUrl" alt="Ảnh đại diện" /> }
+              @else { <span>{{ userName ? userName.charAt(0).toUpperCase() : 'A' }}</span> }
+            </div>
+            <div>
+              <strong>Ảnh đại diện</strong>
+              <p>PNG, JPG hoặc ảnh base64. Tối đa 2 MB.</p>
+              <label class="upload-button">
+                Chọn ảnh
+                <input type="file" accept="image/*" (change)="chooseAvatar($event)" />
+              </label>
+            </div>
+          </div>
+          <div class="form-grid">
+            <label><span>Tên đăng nhập</span><input type="text" [(ngModel)]="userName" placeholder="Nhập tên đăng nhập" /></label>
+            <label><span>Email</span><input type="email" [(ngModel)]="email" placeholder="admin@example.com" /></label>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="button primary" [disabled]="saving()" (click)="saveAccount()">
+              {{ saving() ? 'Đang lưu...' : 'Lưu thay đổi' }}
+            </button>
+          </div>
+        </article>
+      }
+
+      @if (activeTab() === 'preferences') {
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Tùy chọn giao diện</h2><p>Tùy chỉnh cách hiển thị trên thiết bị này</p></div></div>
+          <div class="preference-list">
+            <label class="preference-row">
+              <span><strong>Giao diện</strong><small>Chọn chế độ sáng hoặc tối</small></span>
+              <select [(ngModel)]="theme" (ngModelChange)="appleThemeChange(theme)"><option value="light">Sáng</option><option value="dark">Tối</option></select>
+            </label>
+            <label class="preference-row">
+              <span><strong>Ngôn ngữ</strong><small>Ngôn ngữ hiển thị của giao diện</small></span>
+              <select [(ngModel)]="language" (ngModelChange)="languageService.applyLanguage($event)"><option value="vi">Tiếng Việt</option><option value="en">English</option></select>
+            </label>
+            <label class="preference-row">
+              <span><strong>Chế độ gọn</strong><small>Giảm khoảng cách trong danh sách và bảng</small></span>
+              <input type="checkbox" [(ngModel)]="compactMode" />
+            </label>
+          </div>
+          <div class="panel-heading section-heading"><div><h2>Thông báo</h2><p>Chọn loại thông báo muốn nhận</p></div></div>
+          <div class="preference-list">
+            <label class="preference-row">
+              <span><strong>Thông báo email</strong><small>Thông báo quan trọng qua email</small></span>
+              <input type="checkbox" [(ngModel)]="emailNotifications" />
+            </label>
+            <label class="preference-row">
+              <span><strong>Thông báo khóa học</strong><small>Duyệt khóa và hoạt động đào tạo</small></span>
+              <input type="checkbox" [(ngModel)]="courseNotifications" />
+            </label>
+          </div>
+          <div class="form-actions"><button type="button" class="button primary" (click)="savePreferences()">Lưu tùy chọn</button></div>
+        </article>
+      }
+
+      @if (activeTab() === 'security') {
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Đổi mật khẩu</h2><p>Nên sử dụng mật khẩu dài và khó đoán</p></div></div>
+          <div class="form-grid security-grid">
+            <label><span>Mật khẩu hiện tại</span><input type="password" [(ngModel)]="currentPassword" autocomplete="current-password" /></label>
+            <label><span>Mật khẩu mới</span><input type="password" [(ngModel)]="newPassword" autocomplete="new-password" /></label>
+            <label><span>Xác nhận mật khẩu mới</span><input type="password" [(ngModel)]="confirmPassword" autocomplete="new-password" /></label>
+          </div>
+          <div class="form-actions"><button type="button" class="button primary" [disabled]="saving()" (click)="changePassword()">Đổi mật khẩu</button></div>
+        </article>
+        <article class="panel logout-panel">
+          <div><h2>Phiên đăng nhập</h2><p>Đăng xuất khỏi tài khoản quản trị trên thiết bị này</p></div>
+          <button type="button" class="button danger" (click)="logout()">Đăng xuất</button>
+        </article>
+      }
+    </div>
+  </section>
+</main>

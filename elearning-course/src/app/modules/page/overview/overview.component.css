@@ -41,3 +41,80 @@
 .error-message { padding: 12px; border-radius: 9px; background: #fff1f0; color: #b42318; }
 @media(max-width:850px) { .admin-dashboard { padding: 20px 14px 36px; } .stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .dashboard-grid { grid-template-columns: 1fr; } }
 @media(max-width:520px) { .stat-grid { grid-template-columns: 1fr; } .page-header { align-items: flex-start; flex-direction: column; } .chart { gap: 5px; } }
+
+:host-context(:root[data-theme='dark']) .stat-grid article,
+:host-context(:root[data-theme='dark']) .panel {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
+}
+
+:host-context(:root[data-theme='dark']) .page-header p:last-child,
+:host-context(:root[data-theme='dark']) .panel-heading p,
+:host-context(:root[data-theme='dark']) .stat-grid small,
+:host-context(:root[data-theme='dark']) .status-row,
+:host-context(:root[data-theme='dark']) .chart-column small,
+:host-context(:root[data-theme='dark']) .latest-list small,
+:host-context(:root[data-theme='dark']) .state-message,
+:host-context(:root[data-theme='dark']) .revenue-note {
+  color: var(--text-secondary);
+}
+
+:host-context(:root[data-theme='dark']) .stat-grid strong,
+:host-context(:root[data-theme='dark']) .status-row strong,
+:host-context(:root[data-theme='dark']) .latest-list strong {
+  color: var(--text-primary);
+}
+
+:host-context(:root[data-theme='dark']) .chart {
+  border-color: var(--border);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--surface-secondary) 0,
+    var(--surface-secondary) 41px,
+    var(--border) 42px
+  );
+}
+
+:host-context(:root[data-theme='dark']) .chart-column strong,
+:host-context(:root[data-theme='dark']) .bar-track {
+  background: var(--surface-secondary);
+  color: var(--primary);
+}
+
+:host-context(:root[data-theme='dark']) .bar-track {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+:host-context(:root[data-theme='dark']) .stat-icon,
+:host-context(:root[data-theme='dark']) .course-mark {
+  background: var(--surface-hover);
+  color: var(--primary);
+}
+
+:host-context(:root[data-theme='dark']) .status-row,
+:host-context(:root[data-theme='dark']) .latest-list article {
+  border-color: var(--border);
+}
+
+:host-context(:root[data-theme='dark']) .pending-banner {
+  border-color: #854d0e;
+  background: #422006;
+  color: #fde68a;
+}
+
+:host-context(:root[data-theme='dark']) .approval {
+  background: #123c30;
+  color: #86efac;
+}
+
+:host-context(:root[data-theme='dark']) .approval.pending {
+  background: #422006;
+  color: #fde68a;
+}
+
+:host-context(:root[data-theme='dark']) .error-message {
+  background: #451d27;
+  color: #fecaca;
+}

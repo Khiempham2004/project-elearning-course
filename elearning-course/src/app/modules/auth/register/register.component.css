@@ -1,60 +1,90 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: clamp(24px, 8vh, 72px) 20px;
+    background: var(--app-bg);
+    color: var(--text-primary);
+}
+
 .header {
     display: flex;
-    background-color: #FFFEFC;
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px);
+    width: min(1100px, 100%);
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 56px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.header > img {
+    display: block;
+    flex: 0 1 43%;
+    width: 43%;
+    max-width: 440px;
+    max-height: 420px;
+    min-width: 0;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 30px;
     border-radius: 12px;
-    padding: 40px 80px;
-    margin-top: 100px;
+    background: var(--surface);
+    color: var(--text-primary);
 }
 
 h3 {
     display: flex;
     justify-content: center;
-}
-
-img {
-    border-radius: 8px;
-}
-
-.main-content {
-    padding: 20px 50px;
+    margin: 0 0 18px;
+    color: var(--text-primary);
 }
 
 .sidebar {
-    padding: 8px 25px;
-    width: 250px;
-    border-radius: 50px;
-    background-color: #92D6D6;
-    margin-left: 180px;
-    margin-top: 20px;
     display: flex;
-    gap: 20px;
+    gap: 8px;
+    width: min(280px, 100%);
+    box-sizing: border-box;
+    margin: 0 auto 20px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: var(--surface-secondary);
 }
 
-
-.nzLogin {
-    padding: 5px 10px;
-    width: 100%;
-    height: 100%;
-    border: none;
-    background-color: #92D6D6;
-    color: #FFFFFF;
+.nzLogin,
+.nzRegister {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 5px 16px;
+    border: 0;
+    border-radius: 50px !important;
+    background: transparent;
+    color: var(--text-secondary);
     cursor: pointer;
 }
 
 .nzRegister {
-    padding: 5px 25px;
-    width: 100%;
-    height: 100%;
-    border-radius: 50px !important;
-    background-color: #49BBBD;
-    border: none;
-    cursor: pointer;
-    color: #FFFFFF;
+    background: var(--primary);
+    color: #fff;
+}
+
+.login-form {
+    margin-top: 20px;
 }
 
 input {
-    border-radius: 50px;
-    padding: 10px 20px;
+    border-radius: 10px;
+    padding: 10px 14px;
 }
 
 .input-password {
@@ -64,37 +94,93 @@ input {
 
 .login-form-margin {
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    gap: 12px;
+    color: var(--text-secondary);
 }
 
 .login-form-forgot {
-    color: #000000;
+    color: var(--primary);
 }
 
 .nzIcon {
+    color: var(--text-secondary);
     cursor: pointer;
 }
 
 .main-btn {
     display: flex;
-    justify-content: end;
+    justify-content: flex-end;
     margin-top: 20px;
 }
 
 .btn-login {
-    padding: 10px 20px;
-    background-color: #49BBBD;
-    border-radius: 50px;
     width: 140px;
     height: 40px;
-    color: #FFFFFF;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 50px;
+    background: var(--primary);
+    color: #fff;
 }
+
 .role-select {
-  width: 100%;
-  min-height: 40px;
-  padding: 8px 12px;
-  border: 1px solid #d9d9d9;
-  border-radius: 6px;
-  background: #fff;
-  font: inherit;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--input-text);
+    font: inherit;
+}
+
+:host ::ng-deep .ant-form-item-label > label {
+    color: var(--text-primary);
+}
+
+:host ::ng-deep .ant-input-affix-wrapper {
+    border-color: var(--input-border);
+    border-radius: 10px;
+    background: var(--input-bg);
+}
+
+:host ::ng-deep .ant-input-affix-wrapper input {
+    background: transparent;
+    color: var(--input-text);
+}
+
+@media (max-width: 800px) {
+    :host {
+        padding: 24px 16px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .header > img {
+        flex: 0 1 auto;
+        width: min(100%, 520px);
+        max-height: 280px;
+        object-fit: cover;
+    }
+
+    .main-content {
+        width: min(100%, 540px);
+        box-sizing: border-box;
+        padding: 8px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 20px;
+    }
+
+    .main-content {
+        padding: 0;
+    }
 }

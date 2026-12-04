@@ -33,7 +33,7 @@
           <p>Số hồ sơ học viên tạo mới trong 6 tháng</p>
         </div>
       </div>
-      <div class="chart" role="img" aria-label="Biểu đồ số học viên mới theo tháng">
+      <div class="chart" role="img" aria-label="Biểu đồ số học viên đã duyệt theo tháng">
         @for (month of data.studentTrend; track month.year + '-' + month.month) {
         <div class="chart-column"><strong>{{ month.count }}</strong>
           <div class="bar-track"><span [style.height.%]="barHeight(month.count)"></span></div><small>{{ month.label

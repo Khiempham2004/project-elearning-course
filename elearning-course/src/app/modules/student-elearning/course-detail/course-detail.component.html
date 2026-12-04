@@ -28,7 +28,7 @@
         <div class="summary-item"><small>Thời lượng khóa học</small><strong>{{ course.duration ? course.duration + ' giờ' : 'Chưa cập nhật' }}</strong></div>
         @if (enrollment(); as enrolled) {
           <div class="progress-block"><div><small>Tiến độ học tập</small><strong>{{ enrolled.progress || 0 }}%</strong></div><span class="progress-track"><i [style.width.%]="enrolled.progress || 0"></i></span></div>
-          <a class="action" [routerLink]="['/student/learn', course._id]">Continue Learning <span aria-hidden="true">→</span></a>
+          <a class="action" [routerLink]="['/student/learn', course._id]">{{ isCompletedEnrollment(enrolled) ? 'Xem lại bài học' : 'Tiếp tục học' }} <span aria-hidden="true">→</span></a>
         } @else if (approved()) {
           <button class="action" type="button" (click)="enroll()" [disabled]="enrolling()">{{ enrolling() ? 'Đang đăng ký...' : 'Enroll Now' }}</button>
         } @else {
@@ -39,7 +39,11 @@
 
     <div class="detail-grid">
       <app-course-info [course]="course" />
-      <app-course-curriculum [sections]="curriculum()" />
+      <app-course-curriculum
+        [sections]="curriculum()"
+        [courseId]="course._id"
+        [enrolled]="!!enrollment()"
+      />
     </div>
     }
   }

@@ -1,4 +1,5 @@
 import { Component, Input, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { CourseCurriculumSection } from '../../../core/services/student-learning.service';
 
 @Component({
@@ -9,7 +10,12 @@ import { CourseCurriculumSection } from '../../../core/services/student-learning
 })
 export class CourseCurriculumComponent {
   @Input() sections: CourseCurriculumSection[] = [];
+  @Input() courseId = '';
+  @Input() enrolled = false;
   readonly openSections = signal<Set<string>>(new Set());
+
+  constructor(private readonly router: Router) {}
+
   get sectionCount(): number {
     return this.sections.length;
   }
@@ -27,6 +33,14 @@ export class CourseCurriculumComponent {
     next.has(id) ? next.delete(id) : next.add(id);
     this.openSections.set(next);
   }
+
+  openLesson(lessonId: string): void {
+    if (!this.enrolled || !this.courseId) return;
+    void this.router.navigate(['/student/learn', this.courseId], {
+      queryParams: { lessonId },
+    });
+  }
+
   typeLabel(type: string): string {
     return (
       (

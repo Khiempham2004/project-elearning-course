@@ -3,6 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CourseCurriculumSection, CourseDetailData, LearningCourse, StudentLearningService } from '../../../core/services/student-learning.service';
 import { CourseInfoComponent } from '../course-info/course-info.component';
 import { CourseCurriculumComponent } from '../course-curriculum/course-curriculum.component';
+import { normalizeEnrollmentStatus } from '../../../core/utils/enrollment-status.util';
 
 @Component({
   selector: 'app-course-detail-page',
@@ -45,6 +46,10 @@ export class CourseDetailComponent implements OnInit {
 
   levelLabel(level?: string): string { return ({ beginner: 'Cơ bản', intermediate: 'Trung cấp', advanced: 'Nâng cao' } as Record<string, string>)[level ?? ''] ?? 'Mọi cấp độ'; }
   formatDuration(minutes: number): string { if (!minutes) return 'Chưa cập nhật'; return minutes >= 60 ? `${Math.floor(minutes / 60)} giờ${minutes % 60 ? ` ${minutes % 60} phút` : ''}` : `${minutes} phút`; }
+
+  isCompletedEnrollment(enrollment: NonNullable<CourseDetailData['enrollment']>): boolean {
+    return normalizeEnrollmentStatus(enrollment.status) === 'completed' || enrollment.progress >= 100;
+  }
 
   enroll(): void {
     const course = this.course();

@@ -60,6 +60,44 @@ const canAccessLesson = (enrollment, lessons, lessonId) => {
     .every((lesson) => completedLessonIds.has(String(lesson._id)));
 };
 
+const reconcileEnrollmentLessons = async (enrollment, totalLessons) => {
+  const completedLessons = Math.min(
+    enrollment.completedLessonIds?.length || 0,
+    totalLessons,
+  );
+  const progress = totalLessons
+    ? Math.round((completedLessons / totalLessons) * 100)
+    : 0;
+  const isComplete = totalLessons > 0 && completedLessons >= totalLessons;
+  const wasComplete = ["Completed", "completed"].includes(enrollment.status);
+  let status = enrollment.status;
+  if (isComplete) status = "Completed";
+  else if (wasComplete)
+    status = completedLessons > 0 ? "InProgress" : "NotStarted";
+  else if (completedLessons > 0 && status === "NotStarted")
+    status = "InProgress";
+
+  const completedAt = isComplete ? enrollment.completedAt || new Date() : null;
+  const hasChanges =
+    Number(enrollment.totalLessons || 0) !== totalLessons ||
+    Number(enrollment.completedLessons || 0) !== completedLessons ||
+    Number(enrollment.progress || 0) !== progress ||
+    Number(enrollment.progressPercentage || 0) !== progress ||
+    enrollment.status !== status ||
+    Boolean(enrollment.completedAt) !== Boolean(completedAt);
+
+  if (hasChanges) {
+    enrollment.totalLessons = totalLessons;
+    enrollment.completedLessons = completedLessons;
+    enrollment.progress = progress;
+    enrollment.progressPercentage = progress;
+    enrollment.status = status;
+    enrollment.completedAt = completedAt;
+    await enrollment.save();
+  }
+  return enrollment;
+};
+
 const isStudent = (req) => req.user?.role === "student";
 const isStaff = (req) => ["admin", "teacher"].includes(req.user?.role);
 
@@ -217,9 +255,17 @@ const getCatalog = async (req, res) => {
     const enrollments = await Enrollment.find({
       studentId: req.user._id,
       status: { $in: ENROLLED_STATUSES },
-    })
-      .select("courseId status progress")
-      .lean();
+    }).select(
+      "courseId status progress progressPercentage completedLessons totalLessons completedLessonIds completedAt",
+    );
+    await Promise.all(
+      enrollments.map((enrollment) => {
+        const totalLessons = lessonMap.get(String(enrollment.courseId));
+        return totalLessons === undefined
+          ? Promise.resolve()
+          : reconcileEnrollmentLessons(enrollment, totalLessons);
+      }),
+    );
     const enrolled = new Map(
       enrollments.map((entry) => [String(entry.courseId), entry]),
     );
@@ -259,11 +305,9 @@ const getCourseDetail = async (req, res) => {
       studentId: req.user._id,
       courseId,
       status: { $in: ENROLLED_STATUSES },
-    })
-      .select(
-        "_id status progress progressPercentage completedLessons totalLessons completedAt",
-      )
-      .lean();
+    }).select(
+      "_id status progress progressPercentage completedLessons totalLessons completedLessonIds completedAt",
+    );
     const [sections, lessons, quizzes] = await Promise.all([
       Section.find({ courseId }).sort({ order: 1, createdAt: 1 }).lean(),
       Lesson.find({ courseId })
@@ -275,6 +319,9 @@ const getCourseDetail = async (req, res) => {
         .sort({ startsAt: 1, createdAt: 1 })
         .lean(),
     ]);
+    if (enrollment) {
+      await reconcileEnrollmentLessons(enrollment, lessons.length);
+    }
     const sectionById = new Map(
       sections.map((section) => [String(section._id), section]),
     );
@@ -388,61 +435,149 @@ const getCourseDetail = async (req, res) => {
 };
 
 const enrollCourse = async (req, res) => {
+  const session = await mongoose.startSession();
   try {
     const courseId = req.params.courseId || req.body?.courseId;
-    if (!mongoose.Types.ObjectId.isValid(courseId))
-      return res.status(400).json({ message: "Mã khóa học không hợp lệ" });
-    const course = await courseModel.findOne({
-                _id: courseId,
-                status: true,
-                $or: [
-                    { approvalStatus: "approved" },
-                    { approvalStatus: { $exists: false } },
-                ],
-    });
-    if (!course)
-      return res.status(404).json({
-        message:
-          "Khóa học không tồn tại, chưa được duyệt hoặc đã ngừng tuyển sinh",
+    const studentId = req.user._id;
+    if (!mongoose.Types.ObjectId.isValid(courseId)) {
+      return res.status(400).json({
+        message: "Mã khóa học không hợp lệ",
       });
-    const current = await Enrollment.findOne({
-      studentId: req.user._id,
-      courseId,
-    });
-    if (current)
-      return res.status(409).json({ message: "Bạn đã đăng ký khóa học này" });
-    if (course.maxStudents) {
-      const count = await Enrollment.countDocuments({
+    }
+
+    let enrollment;
+
+    await session.withTransaction(async () => {
+      // 1. Kiểm tra học viên đã đăng ký chưa
+      const current = await Enrollment.findOne({
+        studentId,
         courseId,
-        status: { $in: ENROLLED_STATUSES },
+      }).session(session);
+
+      if (current) {
+        const hasLearningHistory =
+          current.completedLessonIds?.length > 0 ||
+          Number(current.completedLessons) > 0 ||
+          Number(current.progress) > 0 ||
+          Number(current.progressPercentage) > 0;
+
+        if (!ENROLLED_STATUSES.includes(current.status) && hasLearningHistory) {
+          current.status = "InProgress";
+          current.approvalStatus = "Approved";
+          await current.save({ session });
+        }
+
+        if (ENROLLED_STATUSES.includes(current.status)) {
+          enrollment = current;
+          return;
+        }
+
+        const error = new Error("Đăng ký khóa học này hiện không khả dụng");
+        error.code = "ENROLLMENT_UNAVAILABLE";
+        throw error;
+      }
+
+      // 2. Atomic Update: kiểm tra chỗ trống và tăng số lượng
+      const course = await courseModel.findOneAndUpdate(
+        {
+          _id: courseId,
+          status: true,
+          $or: [
+            { approvalStatus: "approved" },
+            { approvalStatus: { $exists: false } },
+          ],
+          $expr: {
+            $lt: ["$enrolledCount", "$maxStudents"],
+          },
+        },
+        { $inc: { enrolledCount: 1 } },
+        { new: true, session, runValidators: true },
+      );
+
+      if (!course) {
+        const availableCourse = await courseModel
+          .findOne({
+            _id: courseId,
+            status: true,
+            $or: [
+              { approvalStatus: "approved" },
+              { approvalStatus: { $exists: false } },
+            ],
+          })
+          .session(session)
+          .select("_id");
+
+        const error = new Error(
+          availableCourse
+            ? "Khóa học đã đủ số lượng học viên"
+            : "Khóa học không tồn tại, chưa được duyệt hoặc đã ngừng tuyển sinh",
+        );
+
+        error.code = availableCourse ? "COURSE_FULL" : "COURSE_UNAVAILABLE";
+
+        throw error;
+      }
+
+      // 3. Đếm số bài học
+      const totalLessons = await Lesson.countDocuments({
+        courseId,
+      }).session(session);
+
+      // 4. Tạo Enrollment
+      const [newEnrollment] = await Enrollment.create(
+        [
+          {
+            studentId,
+            courseId,
+            status: "NotStarted",
+            approvalStatus: "Approved",
+            progress: 0,
+            progressPercentage: 0,
+            completedLessons: 0,
+            totalLessons,
+            lastLessonId: null,
+            enrolledAt: new Date(),
+            completedAt: null,
+          },
+        ],
+        { session },
+      );
+
+      enrollment = newEnrollment;
+    });
+
+    return res.status(201).json({
+      data: enrollment,
+      message: "Đăng ký khóa học thành công",
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "Bạn đã đăng ký khóa học này",
       });
-      if (count >= course.maxStudents)
-        return res
-          .status(409)
-          .json({ message: "Khóa học đã đủ số lượng học viên" });
     }
-    const totalLessons = await Lesson.countDocuments({ courseId });
-    const enrollment = await Enrollment.create({
-                    studentId: req.user._id,
-                    courseId,
-                    status: "NotStarted",
-                    progress: 0,
-                    progressPercentage: 0,
-                    completedLessons: 0,
-                    totalLessons,
-                    lastLessonId: null,
-                    enrolledAt: new Date(),
-                    completedAt: null,
-        });
-    return res
-      .status(201)
-      .json({ data: enrollment, message: "Đăng ký khóa học thành công" });
-    } catch (error) {
-    if (error.code === 11000)
-      return res.status(409).json({ message: "Bạn đã đăng ký khóa học này" });
-        console.error(error);
-    return res.status(500).json({ message: "Không thể đăng ký khóa học" });
+
+    if (error.code === "COURSE_FULL") {
+      return res.status(409).json({
+        message: error.message,
+      });
     }
+
+    if (
+      error.code === "COURSE_UNAVAILABLE" ||
+      error.code === "ENROLLMENT_UNAVAILABLE"
+    ) {
+      return res.status(409).json({
+        message: error.message,
+      });
+    }
+    console.error(error);
+    return res.status(500).json({
+      message: "Không thể đăng ký khóa học",
+    });
+  } finally {
+    await session.endSession();
+  }
 };
 
 const getCourseLessons = async (req, res) => {
@@ -483,6 +618,7 @@ const getCourseLessons = async (req, res) => {
           ),
         },
       });
+    await reconcileEnrollmentLessons(enrollment, lessons.length);
     if (enrollment?.completedLessonIds?.length) {
       const completedAt =
         enrollment.updatedAt || enrollment.enrolledAt || new Date();
@@ -549,13 +685,16 @@ const completeLesson = async (req, res) => {
     const enrollment = await Enrollment.findOne({
       _id: enrollmentId,
       studentId: req.user._id,
-      status: { $in: ["NotStarted", "InProgress", "active"] },
+      status: { $in: ENROLLED_STATUSES },
     });
     if (!enrollment)
       return res
         .status(404)
         .json({ message: "Không tìm thấy khóa học đang học" });
     const lessons = await getOrderedCourseLessons(enrollment.courseId);
+    await reconcileEnrollmentLessons(enrollment, lessons.length);
+    if (["Completed", "completed"].includes(enrollment.status))
+      return res.status(409).json({ message: "Khóa học đã hoàn thành" });
     const lesson = lessons.find(
       (item) => String(item._id) === String(lessonId),
     );
@@ -955,11 +1094,12 @@ const updateActivity = async (req, res) => {
     });
   } catch (error) {
     if (error.name === "ValidationError" || error.name === "CastError")
-      return res.status(400)
+      return res
+        .status(400)
         .json({ message: "Thông tin hoạt động không hợp lệ" });
     console.error(error);
-    return res.status(500).json({ 
-        message: "Không thể cập nhật hoạt động học tập" 
+    return res.status(500).json({
+      message: "Không thể cập nhật hoạt động học tập",
     });
   }
 };

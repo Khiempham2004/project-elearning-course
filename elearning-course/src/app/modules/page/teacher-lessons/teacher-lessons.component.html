@@ -68,7 +68,8 @@
           <option value="text">Văn bản</option>
           <option value="video">Video URL</option>
           <option value="pdf">Tài liệu PDF</option>
-        </select></label><label>Thứ tự bài giảng<input type="number" min="1" step="1" [(ngModel)]="form.order" /></label>
+        </select></label><label>Thứ tự bài giảng<input type="number" min="1" step="1"
+          [(ngModel)]="form.order" /></label>
       @if (form.contentType === "text") {
       <label class="wide">Nội dung<textarea rows="6" [(ngModel)]="form.textContent"
           placeholder="Nhập nội dung bài học mà học viên sẽ đọc..."></textarea>
@@ -86,6 +87,7 @@
           liệu.</small></label>
       }
     </div>
+
     <div class="actions">
       <button type="button" (click)="save()">
         {{ editingId ? "Lưu thay đổi" : "Thêm bài giảng" }}
@@ -95,6 +97,38 @@
       }
     </div>
   </section>
+
+  <div class="lecture-select" #lectureSelect>
+    <div class="lecture-input-wrapper">
+      <input type="text" class="lecture-input" [class.editing]="isLectureEditting"
+        [placeholder]="isLectureEditting && selectedLectureLesson ? selectedLectureLesson.title : 'Tìm kiếm bài giảng...'"
+        [ngModel]="lectureSearch" (ngModelChange)="searchLectures($event)" (focus)="onLectureFocus()" />
+      @if (selectedLectureLesson) {
+      <!-- da chon bai giang hien search -->
+      <span nz-icon nzType="search" nzTheme="outline" class="lecture-search-icon"></span>
+      } @else {
+      <span nz-icon nzType="down" nzTheme="outline" class="lecture-arrow"></span>
+      }
+      @if (lectureSearch.trim()) {
+      <button type="button" class="lecture-btn-icon" (click)="clearLectureSearch()">
+        <span nz-icon nzType="close" nzTheme="outline"></span>
+      </button>
+      }
+    </div>
+
+    @if (isLectureSelect) {
+    <div class="lecture-dropdown">
+      @for (lecture of filteredLectures; track lecture._id) {
+      <div class="lecture-option" [class.selected]="selectedLectureLesson?._id === lecture._id"
+        (click)="$event.stopPropagation() ; selectLecture(lecture)">
+        {{ lecture.title }}
+      </div>
+      } @empty {
+      <div class="lecture-empty">Không thể tìm thấy bài giảng</div>
+      }
+    </div>
+    }
+  </div>
   <section class="lesson-list">
     <h2>Danh sách bài giảng · {{ lessons().length }}</h2>
     @if (loading()) {
@@ -131,16 +165,19 @@
     }
   </section>
   @if (total()) {
-    <div class="pagination-wrapper">
+  <div class="pagination-wrapper">
+    <div>
       <div>
-        <div>Tổng số : <span style="font-weight: 600;">{{total()}}</span> khóa học</div>
+        Tổng số : <span style="font-weight: 600">{{ total() }}</span> khóa
+        học
       </div>
-      <div class="pagination-footer">
-        <nz-select [nzOptions]="optionSelect" (ngModelChange)="changePageSize($event)" [ngModel]="limit()"/>
-        <nz-pagination [nzPageIndex]="page()" [nzPageSize]="limit()" [nzTotal]="total()"
-      (nzPageIndexChange)="changePage($event)" (nzPageSizeChange)="changePageSize($event)" />
-      </div>
+    </div>
+    <div class="pagination-footer">
+      <nz-select [nzOptions]="optionSelect" (ngModelChange)="changePageSize($event)" [ngModel]="limit()" />
+      <nz-pagination [nzPageIndex]="page()" [nzPageSize]="limit()" [nzTotal]="total()"
+        (nzPageIndexChange)="changePage($event)" (nzPageSizeChange)="changePageSize($event)" />
+    </div>
   </div>
-}
+  }
   }
 </main>

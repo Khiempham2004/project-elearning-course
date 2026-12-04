@@ -40,7 +40,8 @@ const courseSchema = new mongoose.Schema(
 
         maxStudents: {
             type: Number,
-            default : 100
+            required : true,
+            min : 1
         },
         enrolledCount: {
             type: Number,

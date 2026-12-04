@@ -51,8 +51,18 @@ export class LearningWorkspaceComponent implements OnInit {
         const lastLesson = data.lessons.find(
           (lesson) => String(lesson._id) === String(lastLessonId),
         );
+        const requestedLessonId =
+          this.route.snapshot.queryParamMap.get('lessonId');
+        const requestedLesson = data.lessons.find(
+          (lesson) => String(lesson._id) === String(requestedLessonId),
+        );
         const lesson =
-          (lastLesson && this.canAccessLesson(lastLesson) ? lastLesson : null) ??
+          (requestedLesson && this.canAccessLesson(requestedLesson)
+            ? requestedLesson
+            : null) ??
+          (lastLesson && this.canAccessLesson(lastLesson)
+            ? lastLesson
+            : null) ??
           data.lessons.find((item) => this.canAccessLesson(item)) ??
           null;
         this.selected.set(lesson);
@@ -102,18 +112,31 @@ export class LearningWorkspaceComponent implements OnInit {
 
   complete(): void {
     const lesson = this.selected();
-    const enrollment = this.enrollment();
-    if (!lesson || !enrollment) return;
+    const enrollments = this.enrollment();
+    if (!lesson || !enrollments) return;
 
     this.saving.set(true);
-    this.api.completeLesson(enrollment._id, lesson._id).subscribe({
+    this.api.completeLesson(enrollments._id, lesson._id).subscribe({
       next: ({ data }) => {
         this.enrollment.set(data);
         this.saving.set(false);
-        if (data?.status === 'completed' || data?.progress >= 100) {
-          this.courseComplete.set(true);
-        } else {
-          this.move(1);
+        const completed =
+          normalizeEnrollmentStatus(data?.status) === 'completed' ||
+          data?.progress >= 100;
+        this.courseComplete.set(completed);
+        if (!completed) {
+          this.api.getCourseLessons(this.courseId()).subscribe({
+            next: ({ data }) => {
+              this.lessons.set(data.lessons);
+              this.enrollment.set(data.enrollment);
+              this.move(1);
+            },
+            error: (error) => {
+              this.error.set(
+                error?.error?.message ?? 'Không tải được bài học.',
+              );
+            },
+          });
         }
       },
       error: (error) => {

@@ -95,7 +95,9 @@ export interface CoursePagination {
 
 export interface CourseListResponse {
   success: boolean;
-  message: string;
-  data: Course[];
-  pagination: CoursePagination;
+  result: {
+    data: Course[];
+    pagination: CoursePagination;
+    message: string;
+  };
 }

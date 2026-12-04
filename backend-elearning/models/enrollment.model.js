@@ -45,6 +45,7 @@ const enrollmentSchema = new mongoose.Schema(
             default: null,
         },
         enrolledAt: { type: Date, default: Date.now },
+        approvedAt: { type: Date, default: null },
         completedAt: { type: Date, default: null },
     },
     { timestamps: true },

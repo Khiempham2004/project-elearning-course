@@ -9,12 +9,15 @@ export interface AdminDashboardData {
     courses: number;
     enrollments: number;
     pendingCourses: number;
+    pendingEnrollments?: number;
+    activeCourses: number;
   };
   studentTrend: Array<{
     year: number;
     month: number;
     label: string;
     count: number;
+    enrollments: number;
   }>;
   enrollmentStatuses: Record<string, number>;
   latestCourses: Array<{
@@ -27,6 +30,8 @@ export interface AdminDashboardData {
     approvalStatus?: string;
   }>;
   revenue: null | { total: number };
+  courseCategories: Array<{ name: string; count: number }>;
+  courseStatuses: Record<string, number>;
 }
 
 @Injectable({

@@ -47,6 +47,12 @@ const listLessons = async (req, res) => {
                 ? Math.min(limitParam, 100)
                 : 10;
         const skip = (page - 1) * limit;
+        const keyword = String(req.query.q || "").trim();
+        const lessonFilter = { courseId: course._id };
+        if (keyword) {
+            const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            lessonFilter.title = { $regex: escapedKeyword, $options: "i" };
+        }
 
         const legacyLessons = await Lesson.find({ courseId: course._id })
             .select("_id section sectionId")
@@ -94,15 +100,11 @@ const listLessons = async (req, res) => {
             }));
         if (operations.length)
             await Lesson.bulkWrite(operations, { ordered: false });
-        const total = await Lesson.countDocuments({
-            courseId: course._id,
-        });
+        const total = await Lesson.countDocuments(lessonFilter);
 
         const lessons = await Lesson.aggregate([
             {
-                $match: {
-                    courseId: course._id
-                }
+                $match: lessonFilter
             },
             {
                 $lookup: {

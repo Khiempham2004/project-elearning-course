@@ -27,12 +27,17 @@
         @if (isOpen(section._id)) {
           @if (section.lessons.length) {
             @for (lesson of section.lessons; track lesson._id) {
-              <div class="lesson-row">
+              <button
+                class="lesson-row"
+                type="button"
+                [disabled]="!enrolled || lesson.contentType === 'quiz'"
+                (click)="openLesson(lesson._id)"
+              >
                 <span class="type-icon" [class.quiz]="lesson.contentType === 'quiz'">{{ typeIcon(lesson.contentType) }}</span>
                 <span class="lesson-title">{{ lesson.title }}</span>
                 <span class="lesson-type">{{ typeLabel(lesson.contentType) }}</span>
                 <span class="duration">{{ formatDuration(lesson.durationMinutes) }}</span>
-              </div>
+              </button>
             }
           } @else {
             <p class="section-empty">Chương này chưa có bài học.</p>

@@ -1,21 +1,187 @@
-<div class="header">
-  <h1>BÁO CÁO</h1>
-  <div class="sidebar">
+<main class="reports-page">
+  <header class="page-header">
     <div>
-      <span>[ Tổng khóa học ]</span><br>
-      <span class="sidebar-length">{{courses.length}}</span>
+      <p class="eyebrow">THỐNG KÊ &amp; TỔNG HỢP</p>
+      <h1>Báo cáo hệ thống</h1>
+      <p>Số liệu đào tạo cập nhật theo thời gian thực.</p>
     </div>
-    <div>
-      <span>[ Tổng học viên ]</span><br>
-      <span class="sidebar-length">{{statistics.totalStudents}}</span>
+    <div class="actions">
+      <button nz-button nzType="text" class="button secondary" (click)="loadReport()">
+        <span nz-icon nzType="reload" nzTheme="outline"></span> Làm mới
+      </button>
+      <button type="button" class="button secondary" (click)="printReport()">
+        <span nz-icon nzType="printer" nzTheme="outline"></span> In báo cáo
+      </button>
+      <button type="button" class="button primary" (click)="exportCsv()">
+        <span nz-icon nzType="export" nzTheme="outline"></span>Xuất CSV
+      </button>
     </div>
-    <div>
-      <span>[ Tổng giảng viên ]</span><br>
-      <span class="sidebar-length">{{teachers.length}}</span>
-    </div>
-    <div>
-      <span>[ Lớp đang học ]</span><br>
-      <span class="sidebar-length">{{classActive.length}}</span>
-    </div>
-  </div>
-</div>
+  </header>
+
+  @if (loading()) {
+  <p class="state-message">Đang tải dữ liệu báo cáo...</p>
+  }
+  @if (error()) {
+  <p class="error-message" role="alert">{{ error() }}</p>
+  }
+
+  @if (dashboard(); as data) {
+  <section class="stat-grid">
+    <article>
+      <span class="stat-icon blue">👨‍🎓</span>
+      <div>
+        <small>Tổng học viên</small><strong>{{ data.totals.students }}</strong>
+      </div>
+    </article>
+    <article>
+      <span class="stat-icon purple">👩‍🏫</span>
+      <div>
+        <small>Tổng giảng viên</small><strong>{{ data.totals.teachers }}</strong>
+      </div>
+    </article>
+    <article>
+      <span class="stat-icon green">📚</span>
+      <div>
+        <small>Tổng khóa học</small><strong>{{ data.totals.courses }}</strong>
+      </div>
+    </article>
+    <article>
+      <span class="stat-icon orange">📝</span>
+      <div>
+        <small>Lượt đăng ký</small><strong>{{ data.totals.enrollments }}</strong>
+      </div>
+    </article>
+  </section>
+
+  <section class="report-grid">
+    <article class="panel trend-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Xu hướng 6 tháng</h2>
+          <p>Học viên mới và lượt đăng ký mới</p>
+        </div>
+        <div class="legend">
+          <span><i class="student-dot"></i>Học viên</span><span><i class="enroll-dot"></i>Đăng ký</span>
+        </div>
+      </div>
+      <div class="chart" role="img" aria-label="Biểu đồ xu hướng trong 6 tháng">
+        @for (
+        month of data.studentTrend;
+        track month.year + "-" + month.month
+        ) {
+        <div class="chart-column">
+          <strong class="column-value">{{ month.count }}</strong>
+          <div class="double-bar">
+            <span class="student-bar" [style.height.%]="barHeight(month.count)"
+              [title]="month.count + ' học viên'"></span>
+            <span class="enroll-bar" [style.height.%]="barHeight(month.enrollments)"
+              [title]="month.enrollments + ' lượt đăng ký'"></span>
+          </div>
+          <small>{{ month.label }}</small>
+        </div>
+        }
+      </div>
+    </article>
+
+    <article class="panel status-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Tình trạng khóa học</h2>
+          <p>Phân loại theo trạng thái duyệt</p>
+        </div>
+      </div>
+      <div class="status-list">
+        <div>
+          <span>Đang mở</span><strong>{{ data.totals.activeCourses }}</strong>
+        </div>
+        <div>
+          <span>Chờ duyệt</span><strong>{{ statusCount("pending") }}</strong>
+        </div>
+        <div>
+          <span>Đã duyệt</span><strong>{{ statusCount("approved") }}</strong>
+        </div>
+        <div>
+          <span>Từ chối</span><strong>{{ statusCount("rejected") }}</strong>
+        </div>
+        <a routerLink="/admin/courses">Quản lý khóa học →</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="detail-grid">
+    <article class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Thống kê theo danh mục</h2>
+          <p>Số khóa học theo từng danh mục</p>
+        </div>
+      </div>
+      <div class="category-list">
+        @for (category of data.courseCategories; track category.name) {
+        <div class="category-row">
+          <span>{{ category.name }}</span>
+          <div class="category-track">
+            <i [style.width.%]="
+                    data.totals.courses
+                      ? (category.count / data.totals.courses) * 100
+                      : 0
+                  "></i>
+          </div>
+          <strong>{{ category.count }}</strong>
+        </div>
+        } @empty {
+        <p class="state-message">Chưa có dữ liệu danh mục.</p>
+        }
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Trạng thái đăng ký</h2>
+          <p>Tổng lượt ghi danh theo trạng thái</p>
+        </div>
+      </div>
+      <div class="status-list">
+        <div>
+          <span>Đang học</span><strong>{{
+            data.enrollmentStatuses["active"] ||
+            data.enrollmentStatuses["InProgress"] ||
+            0
+            }}</strong>
+        </div>
+        <div>
+          <span>Hoàn thành</span><strong>{{
+            data.enrollmentStatuses["completed"] ||
+            data.enrollmentStatuses["Completed"] ||
+            0
+            }}</strong>
+        </div>
+        <div>
+          <span>Chưa bắt đầu</span><strong>{{ data.enrollmentStatuses["NotStarted"] || 0 }}</strong>
+        </div>
+        <div>
+          <span>Đã hủy</span><strong>{{ data.enrollmentStatuses["cancelled"] || 0 }}</strong>
+        </div>
+        <a routerLink="/admin/enrollments">Quản lý đăng ký →</a>
+      </div>
+    </article>
+  </section>
+
+  @if (data.totals.pendingCourses || data.totals.pendingEnrollments) {
+  <aside class="pending-banner">
+    @if (data.totals.pendingEnrollments) {
+    Có {{ data.totals.pendingEnrollments }} lượt đăng ký đang chờ duyệt.
+    }
+    @if (data.totals.pendingCourses) {
+    Có {{ data.totals.pendingCourses }} khóa học đang chờ duyệt.
+    }
+    @if (data.totals.pendingEnrollments) {
+    <a routerLink="/admin/enrollments">Xem lượt đăng ký →</a>
+    } @else {
+    <a routerLink="/admin/courses">Xem khóa học →</a>
+    }
+  </aside>
+  }
+  }
+</main>

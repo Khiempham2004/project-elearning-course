@@ -55,13 +55,22 @@ export class CorusesService {
     return this.http.get<CourseCategory[]>(`${this.apiCourse}/categories?activeOnly=true`);
   }
 
-  getLessons(courseId: string ,page : number = 1 , limit : number = 10): Observable<LessonListResponse> {
-    return this.http.get<LessonListResponse>(`${this.apiCourse}/${courseId}/lessons` , {
-      params : {
-        page : page.toString(),
-        limit : limit.toString()
-      }
-    })
+  getLessons(
+    courseId: string,
+    page: number = 1,
+    limit: number = 10,
+    keyword: string = '',
+  ): Observable<LessonListResponse> {
+    let params = new HttpParams()
+      .set('page', page.toString())
+      .set('limit', limit.toString());
+    if (keyword.trim()) {
+      params = params.set('q', keyword.trim());
+    }
+    return this.http.get<LessonListResponse>(
+      `${this.apiCourse}/${courseId}/lessons`,
+      { params },
+    );
   }
   createLesson(courseId: string, payload: CreateLessonRequest): Observable<LessonSaveResponse> {
     return this.http.post<LessonSaveResponse>(

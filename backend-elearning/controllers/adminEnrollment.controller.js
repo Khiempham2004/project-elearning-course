@@ -76,6 +76,9 @@ const updateEnrollment = async (req, res) => {
         if (!mongoose.Types.ObjectId.isValid(id))
             return res.status(400).json({ message: "ID đăng ký không hợp lệ" });
         const updates = {};
+        const current = await Enrollment.findById(id);
+        if (!current)
+            return res.status(404).json({ message: "Không tìm thấy đăng ký khóa học" });
         if (req.body?.status !== undefined) {
             if (!["NotStarted", "InProgress", "Completed", "active", "completed", "cancelled"].includes(req.body.status))
                 return res

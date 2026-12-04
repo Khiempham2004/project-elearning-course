@@ -25,17 +25,7 @@
     </div>
   }
 
-  @if (enrollment() && lessons().length && courseComplete()) {
-    <section class="course-completion" role="status">
-      <span aria-hidden="true">✓</span>
-      <p class="eyebrow">ĐÃ HOÀN THÀNH</p>
-      <h1>Chúc mừng bạn!</h1>
-      <p>Bạn đã hoàn thành tất cả bài học trong khóa học này.</p>
-      <a routerLink="/student/courses">Quay lại khóa học của tôi</a>
-    </section>
-  }
-
-  @if (enrollment() && lessons().length && !courseComplete()) {
+  @if (enrollment() && lessons().length) {
     <header class="workspace-header">
       <p class="eyebrow">KHÔNG GIAN HỌC TẬP</p>
       <h1>{{ selected()?.title }}</h1>

@@ -1,9 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { finalize, map, Observable, shareReplay, throwError } from 'rxjs';
 import {
   AuthResponse,
-  AuthUser,
+  LoginRequest,
+  ProfileResponse,
+  RefreshTokenResponse,
+  RegisterRequest,
+  RegisterResponse,
   UpdateProfileRequest,
   UpdateProfileResponse,
   UserRole,
@@ -15,17 +19,50 @@ import {
 export class AuthService {
   constructor(private http: HttpClient) {}
   private readonly apiAuth = 'http://localhost:3001/api/auth';
+  private refreshRequest: Observable<string> | null = null;
 
-  register(params: any): Observable<any> {
-    return this.http.post<AuthResponse>(`${this.apiAuth}/register`, params);
+  register(params: RegisterRequest): Observable<RegisterResponse> {
+    return this.http.post<RegisterResponse>(`${this.apiAuth}/register`, params);
   }
 
-  login(params: any): Observable<any> {
-    return this.http.post<AuthResponse>(`${this.apiAuth}/login`, params);
+  login(params: LoginRequest): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiAuth}/login`, params, {
+      withCredentials: true,
+    });
   }
 
-  getProfile(): Observable<any> {
-    return this.http.get<AuthUser>(`${this.apiAuth}/me`);
+  getProfile(): Observable<ProfileResponse> {
+    return this.http.get<ProfileResponse>(`${this.apiAuth}/me`);
+  }
+
+  refreshAccessToken(): Observable<string> {
+    if (this.refreshRequest) {
+      return this.refreshRequest;
+    }
+
+    this.refreshRequest = this.http
+      .post<RefreshTokenResponse>(
+        `${this.apiAuth}/refresh`,
+        {},
+        {
+          withCredentials: true,
+        },
+      )
+      .pipe(
+        map((response) => {
+          if (typeof response?.token !== 'string' || !response.token) {
+            throw new Error('Phản hồi refresh token không hợp lệ');
+          }
+          localStorage.setItem('token', response.token);
+          return response.token;
+        }),
+        finalize(() => {
+          this.refreshRequest = null;
+        }),
+        shareReplay({ bufferSize: 1, refCount: false }),
+      );
+
+    return this.refreshRequest;
   }
 
   updateProfile(
@@ -38,6 +75,7 @@ export class AuthService {
     if (typeof res?.token !== 'string' || !res.token) {
       throw new Error('Phản hồi đăng nhập không có token hợp lệ');
     }
+
     localStorage.setItem('token', res.token);
     localStorage.setItem('user', JSON.stringify(res.user));
     const identity = String(
@@ -105,8 +143,28 @@ export class AuthService {
     }
   }
 
-  logout() {
+  logout(): void {
+    this.http
+      .post(
+        `${this.apiAuth}/logout`,
+        {},
+        {
+          withCredentials: true,
+        },
+      )
+      .subscribe({
+        error: (error) => {
+          console.error('Lỗi thu hồi phiên đăng nhập:', error);
+        },
+      });
+
+    this.clearSession();
+  }
+
+  clearSession(): void {
     localStorage.removeItem('token');
+    localStorage.removeItem('refreshToken');
     localStorage.removeItem('user');
+    this.refreshRequest = null;
   }
 }

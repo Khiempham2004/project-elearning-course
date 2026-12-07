@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import {
   Router,
   RouterLink,
@@ -19,6 +19,8 @@ import {
 import { AuthService } from '../../core/services/auth.service';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NotificationsCenterComponent } from '../../shared/notifications-center/notifications-center.component';
+import { LanguageService } from '../../core/services/language.service';
+import { LanguageSwitcherComponent } from '../../shared/language-switcher/language-switcher.component';
 
 interface StudentNotification {
   id: string;
@@ -51,11 +53,20 @@ interface Schedule {
 @Component({
   selector: 'app-student-layouts',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, NzIconModule, NzButtonModule, NotificationsCenterComponent],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    NzIconModule,
+    NzButtonModule,
+    NotificationsCenterComponent,
+    LanguageSwitcherComponent,
+  ],
   templateUrl: './student-layouts.component.html',
   styleUrl: './student-layouts.component.css',
 })
 export class StudentLayoutsComponent {
+  readonly languageService = inject(LanguageService);
   readonly notifications = signal<StudentNotification[]>([]);
   readonly unreadCount = computed(
     () =>
@@ -173,12 +184,12 @@ export class StudentLayoutsComponent {
   activeMenu = signal('Tổng quan');
 
   menuItems = [
-    { label: 'Tổng quan', icon: '⌂', routerLink: '/student' },
-    { label: 'Khóa học của tôi', icon: '▤', routerLink: '/student/courses' },
-    { label: 'Lịch học', icon: '▦', routerLink: '/student/schedule' },
-    { label: 'Bài tập', icon: '✎', routerLink: '/student/assignments' },
-    { label: 'Bài kiểm tra', icon: '▣', routerLink: '/student/exams' },
-    { label: 'Kết quả học tập', icon: '▥', routerLink: '/student/progress' },
+    { key: 'studentOverview', icon: '⌂', routerLink: '/student' },
+    { key: 'studentCourses', icon: '▤', routerLink: '/student/courses' },
+    { key: 'studentSchedule', icon: '▦', routerLink: '/student/schedule' },
+    { key: 'studentAssignments', icon: '✎', routerLink: '/student/assignments' },
+    { key: 'studentExams', icon: '▣', routerLink: '/student/exams' },
+    { key: 'studentProgress', icon: '▥', routerLink: '/student/progress' },
   ];
 
   stats = [

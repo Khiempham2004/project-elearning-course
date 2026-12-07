@@ -35,13 +35,28 @@ export interface LoginRequest {
 
 // Response đăng nhập
 export interface AuthResponse {
+  success : boolean,
   token: string;
+  refreshToken: string;
+  user: AuthUser;
+}
+
+export interface RefreshTokenResponse {
+  success : boolean,
+  token: string;
+}
+
+export interface RegisterResponse {
+  message: string;
   user: AuthUser;
 }
 
 // Response lấy profile
 export interface ProfileResponse {
   user: AuthUser;
+  data?: {
+    user?: AuthUser;
+  };
 }
 
 // Request cập nhật profile

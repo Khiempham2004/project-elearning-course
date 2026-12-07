@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import {
   FormGroup,
   ɵInternalFormsSharedModule,
@@ -23,6 +23,8 @@ import { NzTabLinkTemplateDirective } from 'ng-zorro-antd/tabs';
 import { NzCheckboxModule } from 'ng-zorro-antd/checkbox';
 import { AuthService } from '../../../core/services/auth.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { LanguageService } from '../../../core/services/language.service';
+import { LanguageSwitcherComponent } from '../../../shared/language-switcher/language-switcher.component';
 
 @Component({
   selector: 'app-login',
@@ -42,9 +44,11 @@ import { NzMessageService } from 'ng-zorro-antd/message';
     NzInputGroupWhitSuffixOrPrefixDirective,
     NzCheckboxModule,
     NzImageModule,
+    LanguageSwitcherComponent,
   ],
 })
 export class LoginComponent implements OnInit {
+  readonly languageService = inject(LanguageService);
   loginForm!: FormGroup;
   showPassword = false;
   loading = false;

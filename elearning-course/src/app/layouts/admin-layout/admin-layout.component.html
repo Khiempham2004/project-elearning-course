@@ -5,7 +5,7 @@
                 <span class="brand-mark">L</span><span>Learnify</span>
             </div>
         </a>
-        <div class="workspace-label">QUẢN TRỊ HỆ THỐNG</div>
+        <div class="workspace-label">{{ languageService.translate('adminWorkspace') }}</div>
         <nav>
             <a routerLink="/admin/overview" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><span
                     class="nav-icon">⌂</span>{{ languageService.translate('overview') }}</a>
@@ -26,8 +26,9 @@
     </aside>
     <main class="main-content">
         <header class="topbar">
-            <span>Learnify Admin</span>
+            <span>{{ languageService.translate('adminTitle') }}</span>
             <div class="account">
+                <app-language-switcher />
                 <app-notifications-center />
                 <div class="mini-avatar">MA</div>
             </div>

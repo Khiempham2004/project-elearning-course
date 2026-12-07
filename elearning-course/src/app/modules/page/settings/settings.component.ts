@@ -134,7 +134,6 @@ export class SettingsComponent implements OnInit {
     this.avatarUrl = user.avatarUrl ?? '';
     if (user.preferences) {
       if (user.preferences.theme) this.theme = user.preferences.theme;
-      if (user.preferences.language) this.language = user.preferences.language;
       if (typeof user.preferences.compactMode === 'boolean') this.compactMode = user.preferences.compactMode;
       if (typeof user.preferences.emailNotifications === 'boolean') this.emailNotifications = user.preferences.emailNotifications;
       if (typeof user.preferences.courseNotifications === 'boolean') this.courseNotifications = user.preferences.courseNotifications;

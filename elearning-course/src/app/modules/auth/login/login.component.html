@@ -4,36 +4,36 @@
     alt="" />
 
   <div class="main-content">
-    <h3>Welcome to lorem...!</h3>
-    <div class="sidebar">
-      <button class="nzLogin" (click)="login()">Login</button>
-      <button class="nzRegister" (click)="register()">Register</button>
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 12px;">
+      <app-language-switcher />
     </div>
-    <p style="margin-top: 20px;">Welcome to Lorem ipsum, dolor sit amet consectetur adipisicing elit. Officia obcaecati
-      deleniti
-      consequatur
-      optio delectus, at culpa eum nobis. Doloremque, fuga velit sapiente expedita dolorum quo quidem perspiciatis
-      voluptatem nobis quasi?
+    <h3>{{ languageService.translate('loginHeading') }}</h3>
+    <div class="sidebar">
+      <button class="nzLogin" (click)="login()">{{ languageService.translate('login') }}</button>
+      <button class="nzRegister" (click)="register()">{{ languageService.translate('register') }}</button>
+    </div>
+    <p style="margin-top: 20px;">
+      {{ languageService.translate('loginIntro') }}
     </p>
 
     <form [formGroup]="loginForm" class="login-form" (ngSubmit)="handleSubmit()" nz-form nzLayout="vertical">
       <nz-form-item>
         <nz-form-label>
-          <span style="font-weight: bold;margin-top: 20px;">User Name</span>
+          <span style="font-weight: bold;margin-top: 20px;">{{ languageService.translate('username') }}</span>
         </nz-form-label>
-        <nz-form-control nzErrorTip="Username là bắt buộc">
-          <input nz-input formControlName="userName" placeholder="Enter your User name" />
+        <nz-form-control [nzErrorTip]="languageService.translate('usernameRequired')">
+          <input nz-input formControlName="userName" [placeholder]="languageService.translate('usernamePlaceholder')" />
         </nz-form-control>
       </nz-form-item>
 
       <nz-form-item>
         <nz-form-label>
-          <span style="font-weight: bold;">Password</span>
+          <span style="font-weight: bold;">{{ languageService.translate('password') }}</span>
         </nz-form-label>
-        <nz-form-control nzErrorTip="Password là bắt buộc">
+        <nz-form-control [nzErrorTip]="languageService.translate('passwordRequired')">
           <nz-input-group class="input-password" [nzSuffix]="passwordSuffix">
             <input nz-input [type]="showPassword ? 'text' : 'password'" formControlName="password"
-              placeholder="Password" />
+              [placeholder]="languageService.translate('password')" />
           </nz-input-group>
           <ng-template #passwordSuffix>
             <nz-icon class="nzIcon" [nzType]="showPassword ? 'eye-invisible' : 'eye'"
@@ -45,15 +45,15 @@
       <div nz-row class="login-form-margin">
         <div>
           <label nz-checkbox formControlName="remember">
-            <span>Remember me</span>
+            <span>{{ languageService.translate('rememberMe') }}</span>
           </label>
         </div>
         <div>
-          <a class="login-form-forgot">Forgot password?</a>
+          <a class="login-form-forgot">{{ languageService.translate('forgotPassword') }}</a>
         </div>
       </div>
       <div class="main-btn">
-        <button class="btn-login" nz-button>Login</button>
+        <button class="btn-login" nz-button>{{ languageService.translate('login') }}</button>
       </div>
     </form>
   </div>

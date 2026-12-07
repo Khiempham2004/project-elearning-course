@@ -33,25 +33,25 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --app-bg: #0b1220;
-  --surface: #172235;
-  --surface-secondary: #1e2b40;
-  --surface-hover: #293950;
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --border: #334155;
-  --input-bg: #1e293b;
-  --input-text: #f1f5f9;
-  --input-border: #475569;
-  --sidebar-bg: #111c30;
-  --header-bg: #172235;
-  --primary: #60a5fa;
-  --primary-hover: #3b82f6;
+  --app-bg: #09111f;
+  --surface: #111d2e;
+  --surface-secondary: #17243a;
+  --surface-hover: #22344f;
+  --text-primary: #edf4ff;
+  --text-secondary: #b7c5d9;
+  --text-muted: #8393aa;
+  --border: #26364f;
+  --input-bg: #17243a;
+  --input-text: #edf4ff;
+  --input-border: #354963;
+  --sidebar-bg: #0d1828;
+  --header-bg: #101b2d;
+  --primary: #64a0ff;
+  --primary-hover: #4d8bf0;
   --success-bg: #123c30;
   --danger-bg: #451d27;
-  --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
-  --shadow-color: rgba(0, 0, 0, 0.25);
+  --shadow: 0 10px 30px rgba(2, 8, 23, 0.34);
+  --shadow-color: rgba(2, 8, 23, 0.34);
 }
 
 html,
@@ -476,4 +476,178 @@ app-root {
 
 button {
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Refined dark surfaces for student learning pages */
+:root[data-theme='dark'] app-root :is(
+  .course-header,
+  .course-summary,
+  .curriculum,
+  .lesson-content,
+  .lesson-list,
+  .workspace-header,
+  .summary-card,
+  .course-card,
+  .course-section,
+  .state-card,
+  .empty-state
+) {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+:root[data-theme='dark'] app-root .course-header {
+  background: linear-gradient(135deg, #111d2e 0%, #17243a 100%) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .course-body,
+  .lesson-row,
+  .section-toggle,
+  .course-summary,
+  .approval-notice,
+  .progress-track,
+  .category-tabs
+) {
+  border-color: var(--border) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .course-body,
+  .lesson-row,
+  .section-toggle,
+  .course-summary,
+  .workspace-header,
+  .summary-card,
+  .state-card,
+  .empty-state
+) {
+  background: var(--surface) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .course-body h3,
+  .course-summary strong,
+  .lesson-title,
+  .section-title,
+  .workspace h1,
+  .empty-state h1,
+  .course-header h1,
+  .summary-card strong
+) {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .course-description,
+  .course-meta,
+  .progress-heading,
+  .summary-item small,
+  .progress-block small,
+  .teacher-line small,
+  .lesson-type,
+  .duration,
+  .lesson-row small,
+  .section-toggle small,
+  .empty-state p,
+  .state-card
+) {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='dark'] app-root :is(
+  .course-art.violet,
+  .course-art.orange,
+  .course-art.blue
+) {
+  filter: saturate(.82) brightness(.72);
+  border-bottom: 1px solid var(--border);
+}
+
+:root[data-theme='dark'] app-root :is(
+  .course-art-label,
+  .category-pill,
+  .tag
+) {
+  border-color: var(--border) !important;
+  background: rgba(17, 29, 46, .92) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='dark'] app-root .category-tag {
+  border-color: #27614f !important;
+  background: #17382f !important;
+  color: #79d7b5 !important;
+}
+
+:root[data-theme='dark'] app-root .progress-track,
+:root[data-theme='dark'] app-root .bar-track {
+  background: #22344f !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='dark'] app-root .lesson-row:not(:disabled):hover,
+:root[data-theme='dark'] app-root .section-toggle:hover,
+:root[data-theme='dark'] app-root .category-tabs button:hover {
+  background: var(--surface-hover) !important;
+}
+
+:root[data-theme='dark'] app-root .lesson-row.active,
+:root[data-theme='dark'] app-root .section-toggle.active {
+  background: #1b2e49 !important;
+  color: var(--primary) !important;
+}
+
+:root[data-theme='dark'] app-root .workspace-header {
+  background: linear-gradient(135deg, #111d2e 0%, #17243a 100%) !important;
+}
+
+:root[data-theme='dark'] app-root .course-completion,
+:root[data-theme='dark'] app-root .empty-state,
+:root[data-theme='dark'] app-root .state-card {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+}
+
+:root[data-theme='dark'] app-root .approval-notice,
+:root[data-theme='dark'] app-root .pending-banner {
+  border-color: #675127 !important;
+  background: #332918 !important;
+  color: #f8d67b !important;
+}
+
+:root[data-theme='dark'] app-root :is(.approval-notice p, .pending-banner a) {
+  color: #e9c96f !important;
+}
+
+:root[data-theme='dark'] app-root .success-message {
+  border: 1px solid #285846;
+  background: #17382f !important;
+  color: #86efac !important;
+}
+
+:root[data-theme='dark'] app-root .error-message,
+:root[data-theme='dark'] app-root .error-state {
+  border: 1px solid #672b36;
+  background: #351820 !important;
+  color: #fecaca !important;
+}
+
+:root[data-theme='dark'] app-root :is(.button.primary, .action, .lesson-controls .complete-button) {
+  border-color: #568fee !important;
+  background: #316dcc !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 18px rgba(49, 109, 204, .20) !important;
+}
+
+:root[data-theme='dark'] app-root :is(.button.primary, .action, .lesson-controls .complete-button):hover {
+  background: #3d7de0 !important;
+}
+
+:root[data-theme='dark'] app-root :is(.button.secondary, .lesson-controls button:not(.complete-button)) {
+  border-color: var(--border) !important;
+  background: var(--surface-secondary) !important;
+  color: var(--text-primary) !important;
 }

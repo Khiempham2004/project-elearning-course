@@ -42,6 +42,10 @@ const authSchema = new mongoose.Schema(
                 courseNotifications: true,
             }),
         },
+        tokenVersion : {
+            type : Number,
+            default : 0
+        }
     },
     {
         timestamps: true

@@ -1,9 +1,10 @@
 <div class="course-shell">
   <header>
-    <strong>EduLearn <span>Quản lý khóa học</span></strong>
+    <strong>EduLearn <span>{{ languageService.translate('courseManager') }}</span></strong>
     <div>
+      <app-language-switcher />
       <app-notifications-center /><button type="button" (click)="logout()">
-        Đăng xuất
+        {{ languageService.translate('logout') }}
       </button>
     </div>
   </header>

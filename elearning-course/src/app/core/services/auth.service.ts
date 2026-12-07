@@ -145,10 +145,10 @@ export class AuthService {
 
   logout(): void {
     this.http
-      .post(
+      .delete(
         `${this.apiAuth}/logout`,
-        {},
         {
+          body: {},
           withCredentials: true,
         },
       )

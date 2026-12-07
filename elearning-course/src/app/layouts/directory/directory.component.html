@@ -1,33 +1,72 @@
 <div class="app-shell">
   <aside class="sidebar">
-    <a routerLink="/directory" routerLinkActive="active">
-      <div class="brand" (click)="isCollapsed = !isCollapsed">
-        <span class="brand-mark">L</span><span>{{ languageService.translate('directoryWorkspace') }}</span>
-      </div>
+    <a class="brand-link" routerLink="/directory">
+      <span class="brand-mark">L</span>
+      <span class="brand-name">Learnify</span>
     </a>
-    <nav>
-      <a routerLink="/directory/portfolio-management" routerLinkActive="active">{{ languageService.translate('directoryPortfolio') }}</a>
-      <a routerLink="/directory/multi-level-management" routerLinkActive="active">{{ languageService.translate('directoryRooms') }}</a>
-      <a routerLink="/directory/user-management" routerLinkActive="active">{{ languageService.translate('directoryUsers') }}</a>
-      <a routerLink="/directory/role-management" routerLinkActive="active">{{ languageService.translate('directoryRoles') }}</a>
-      <a routerLink="/directory/system-management" routerLinkActive="active">{{ languageService.translate('directoryFeatures') }}</a>
-      <a routerLink="/directory/user-group-management" routerLinkActive="active">{{ languageService.translate('directoryGroups') }}</a>
-      <a routerLink="/directory/configuration-management" routerLinkActive="active">{{ languageService.translate('directoryConfiguration') }}</a>
-      <a routerLink="/directory/system-log-management" routerLinkActive="active">{{ languageService.translate('directoryLogs') }}</a>
-      <a routerLink="/directory/notification-management" routerLinkActive="active">{{ languageService.translate('directoryNotifications') }}</a>
+    <p class="workspace-label">{{ languageService.translate('directoryWorkspace') }}</p>
+    <nav aria-label="Điều hướng quản lý danh mục">
+      <a routerLink="/directory/portfolio-management" routerLinkActive="active" [attr.aria-label]="languageService.translate('directoryPortfolio')" [title]="languageService.translate('directoryPortfolio')">
+        <span class="nav-icon" nz-icon nzType="appstore" nzTheme="outline" aria-hidden="true"></span>
+        <span class="nav-label">{{ languageService.translate('directoryPortfolio') }}</span>
+      </a>
+      <a routerLink="/directory/multi-level-management" routerLinkActive="active" [attr.aria-label]="languageService.translate('directoryRooms')" [title]="languageService.translate('directoryRooms')">
+        <span class="nav-icon" nz-icon nzType="apartment" nzTheme="outline" aria-hidden="true"></span>
+        <span class="nav-label">{{ languageService.translate('directoryRooms') }}</span>
+      </a>
+      <a routerLink="/directory/user-management" routerLinkActive="active" [attr.aria-label]="languageService.translate('directoryUsers')" [title]="languageService.translate('directoryUsers')">
+        <span class="nav-icon" nz-icon nzType="team" nzTheme="outline" aria-hidden="true"></span>
+        <span class="nav-label">{{ languageService.translate('directoryUsers') }}</span>
+      </a>
+      <a routerLink="/directory/role-management" routerLinkActive="active" [attr.aria-label]="languageService.translate('directoryRoles')" [title]="languageService.translate('directoryRoles')">
+        <span class="nav-icon" nz-icon nzType="safety-certificate" nzTheme="outline" aria-hidden="true"></span>
+        <span class="nav-label">{{ languageService.translate('directoryRoles') }}</span>
+      </a>
+      <a routerLink="/directory/system-management" routerLinkActive="active" [attr.aria-label]="languageService.translate('directoryFeatures')" [title]="languageService.translate('directoryFeatures')">
+        <span class="nav-icon" nz-icon nzType="tool" nzTheme="outline" aria-hidden="true"></span>
+        <span class="nav-label">{{ languageService.translate('directoryFeatures') }}</span>
+      </a>
+      <a routerLink="/directory/user-group-management" routerLinkActive="active" [attr.aria-label]="languageService.translate('directoryGroups')" [title]="languageService.translate('directoryGroups')">
+        <span class="nav-icon" nz-icon nzType="usergroup-add" nzTheme="outline" aria-hidden="true"></span>
+        <span class="nav-label">{{ languageService.translate('directoryGroups') }}</span>
+      </a>
+      <a routerLink="/directory/configuration-management" routerLinkActive="active" [attr.aria-label]="languageService.translate('directoryConfiguration')" [title]="languageService.translate('directoryConfiguration')">
+        <span class="nav-icon" nz-icon nzType="setting" nzTheme="outline" aria-hidden="true"></span>
+        <span class="nav-label">{{ languageService.translate('directoryConfiguration') }}</span>
+      </a>
+      <a routerLink="/directory/system-log-management" routerLinkActive="active" [attr.aria-label]="languageService.translate('directoryLogs')" [title]="languageService.translate('directoryLogs')">
+        <span class="nav-icon" nz-icon nzType="file-search" nzTheme="outline" aria-hidden="true"></span>
+        <span class="nav-label">{{ languageService.translate('directoryLogs') }}</span>
+      </a>
+      <a routerLink="/directory/notification-management" routerLinkActive="active" [attr.aria-label]="languageService.translate('directoryNotifications')" [title]="languageService.translate('directoryNotifications')">
+        <span class="nav-icon" nz-icon nzType="bell" nzTheme="outline" aria-hidden="true"></span>
+        <span class="nav-label">{{ languageService.translate('directoryNotifications') }}</span>
+      </a>
     </nav>
     <div class="sidebar-bottom">
-      <a routerLink="/directory/signOut" routerLinkActive="active" (click)="signOut()">
-        <span class="nav-icon">↪</span>{{ languageService.translate('logout') }}
+      <a routerLink="/directory/settings" routerLinkActive="active" [attr.aria-label]="languageService.translate('settings')" [title]="languageService.translate('settings')">
+        <span class="nav-icon" nz-icon nzType="setting" nzTheme="outline" aria-hidden="true"></span>
+        <span class="nav-label">{{ languageService.translate('settings') }}</span>
       </a>
+      <button type="button" class="logout-link" (click)="signOut()" [attr.aria-label]="languageService.translate('logout')" [title]="languageService.translate('logout')">
+        <span class="nav-icon" nz-icon nzType="logout" nzTheme="outline" aria-hidden="true"></span>
+        <span class="nav-label">{{ languageService.translate('logout') }}</span>
+      </button>
     </div>
   </aside>
   <main class="main-content">
     <header class="topbar">
-      <span>{{ languageService.translate('directoryTitle') }}</span>
-      <div class="topbar-account"><app-language-switcher /><app-notifications-center /><div class="mini-avatar">MA</div></div>
+      <div class="topbar-heading">
+        <span class="topbar-kicker">LEARNIFY</span>
+        <h1>{{ languageService.translate('directoryTitle') }}</h1>
+      </div>
+      <div class="topbar-account">
+        <app-notifications-center />
+        <div class="mini-avatar" aria-label="Tài khoản quản lý">QL</div>
+      </div>
     </header>
-    <br>
-    <router-outlet></router-outlet>
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
   </main>
 </div>

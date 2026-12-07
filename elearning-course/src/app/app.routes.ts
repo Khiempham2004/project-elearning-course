@@ -167,6 +167,11 @@ export const routes: Routes = [
             (m) => m.NotificationManagementModule,
           ),
       },
+      {
+        path: 'settings',
+        component: SettingsComponent,
+        data: { breadcrumb: 'Cài đặt' },
+      },
     ],
   },
   {

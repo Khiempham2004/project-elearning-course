@@ -28,7 +28,7 @@
       @if (activeTab() === 'account') {
         <article class="panel">
           <div class="panel-heading">
-            <div><h2>Thông tin tài khoản</h2><p>Cập nhật hồ sơ quản trị viên</p></div>
+            <div><h2>Thông tin tài khoản</h2><p>{{ profileDescription }}</p></div>
           </div>
           <div class="avatar-row">
             <div class="avatar-preview">
@@ -84,7 +84,7 @@
               <input type="checkbox" [(ngModel)]="courseNotifications" />
             </label>
           </div>
-          <div class="form-actions"><button type="button" class="button primary" (click)="savePreferences()">Lưu tùy chọn</button></div>
+          <div class="form-actions"><button type="button" class="button primary" [disabled]="saving()" (click)="savePreferences()">{{ saving() ? 'Đang lưu...' : 'Lưu tùy chọn' }}</button></div>
         </article>
       }
 
@@ -99,7 +99,7 @@
           <div class="form-actions"><button type="button" class="button primary" [disabled]="saving()" (click)="changePassword()">Đổi mật khẩu</button></div>
         </article>
         <article class="panel logout-panel">
-          <div><h2>Phiên đăng nhập</h2><p>Đăng xuất khỏi tài khoản quản trị trên thiết bị này</p></div>
+          <div><h2>Phiên đăng nhập</h2><p>Đăng xuất khỏi tài khoản trên thiết bị này</p></div>
           <button type="button" class="button danger" (click)="logout()">Đăng xuất</button>
         </article>
       }

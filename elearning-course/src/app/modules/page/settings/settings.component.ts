@@ -42,6 +42,12 @@ export class SettingsComponent implements OnInit {
     private readonly router: Router,
   ) {}
 
+  get profileDescription(): string {
+    return this.authService.getUserRole() === 'directory'
+      ? 'Cập nhật hồ sơ người quản lý danh mục'
+      : 'Cập nhật hồ sơ quản trị viên';
+  }
+
   ngOnInit(): void {
     this.loadProfile();
     this.loadPreferent();
@@ -88,26 +94,6 @@ export class SettingsComponent implements OnInit {
     this.activeTab.set(tab);
   }
 
-  // private loadPreferences(): void {
-  //   try {
-  //     const savedTheme = localStorage.getItem('theme');
-  //     const saved = JSON.parse(localStorage.getItem('admin-settings') ?? '{}');
-  //     this.theme = saved.theme === 'dark' ? 'dark' : 'light';
-  //     this.language = saved.language === 'en' ? 'en' : 'vi';
-  //     this.emailNotifications = saved.emailNotifications !== false;
-  //     this.courseNotifications = saved.courseNotifications !== false;
-  //     this.compactMode = saved.compactMode === true;
-  //     document.documentElement.dataset['theme'] = this.theme;
-  //     document.body.classList.toggle('compact-mode', this.compactMode);
-  //     if (savedTheme === 'dark' || savedTheme === 'light') {
-  //       this.theme = savedTheme;
-  //     }
-  //     this.appleTheme();
-  //   } catch {
-  //     this.theme = 'light';
-  //   }
-  // }
-
   private loadProfile(): void {
     this.loading.set(true);
     this.authService.getProfile().subscribe({
@@ -134,6 +120,7 @@ export class SettingsComponent implements OnInit {
     this.avatarUrl = user.avatarUrl ?? '';
     if (user.preferences) {
       if (user.preferences.theme) this.theme = user.preferences.theme;
+      if (user.preferences.language) this.language = user.preferences.language;
       if (typeof user.preferences.compactMode === 'boolean') this.compactMode = user.preferences.compactMode;
       if (typeof user.preferences.emailNotifications === 'boolean') this.emailNotifications = user.preferences.emailNotifications;
       if (typeof user.preferences.courseNotifications === 'boolean') this.courseNotifications = user.preferences.courseNotifications;
@@ -231,6 +218,9 @@ export class SettingsComponent implements OnInit {
   }
 
   savePreferences(): void {
+    this.message.set('');
+    this.error.set('');
+    this.saving.set(true);
     const preferences = {
       theme: this.theme,
       language: this.language,
@@ -252,10 +242,15 @@ export class SettingsComponent implements OnInit {
       email: this.email,
       preferences,
     }).subscribe({
-      next: () => this.message.set('Đã lưu tùy chọn hiển thị, ngôn ngữ và thông báo.'),
-      error: (response) => this.error.set(response?.error?.message ?? 'Đã lưu tùy chọn trên thiết bị, nhưng không đồng bộ được lên tài khoản.'),
+      next: () => {
+        this.message.set('Đã lưu tùy chọn hiển thị, ngôn ngữ và thông báo.');
+        this.saving.set(false);
+      },
+      error: (response) => {
+        this.error.set(response?.error?.message ?? 'Đã lưu tùy chọn trên thiết bị, nhưng không đồng bộ được lên tài khoản.');
+        this.saving.set(false);
+      },
     });
-    this.error.set('');
   }
 
   logout(): void {

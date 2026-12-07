@@ -318,7 +318,7 @@ const refreshToken = async (req, res) => {
 };
 const logout = async (req, res) => {
     try {
-        const token = req.cookie?.refreshToken;
+        const token = req.cookies?.refreshToken;
         if (token) {
             try {
                 const decoded = jwt.verify(

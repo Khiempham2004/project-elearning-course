@@ -30,7 +30,7 @@
   --shadow-color: rgba(15, 23, 42, 0.08);
 }
 
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   color-scheme: dark;
 
   --app-bg: #09111f;
@@ -60,7 +60,9 @@ app-root {
   min-height: 100%;
   background: var(--app-bg);
   color: var(--text-primary);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 body {
@@ -72,8 +74,7 @@ app-root {
   min-height: 100vh;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .app-shell,
+:root[data-theme="dark"] app-root :is(.app-shell,
   .student-shell,
   .teacher-shell,
   .course-shell,
@@ -84,20 +85,18 @@ app-root {
   .admin-dashboard,
   .categories-page,
   .student-list-page,
-  .settings-page
-) {
+  .settings-page) {
   background-color: var(--app-bg) !important;
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  article,
+:root[data-theme="dark"] app-root :is(article,
   .panel,
   .card,
   .stat-card,
   .content-card,
-  [class*='-card'],
-  [class*='-panel'],
+  [class*="-card"],
+  [class*="-panel"],
   .table-wrap,
   .table-wrapper,
   .table-container,
@@ -107,63 +106,51 @@ app-root {
   .notification-panel,
   .notification-center .panel,
   .profile-menu,
-  .sidebar-note
-) {
+  .sidebar-note) {
   background-color: var(--surface) !important;
   color: var(--text-primary) !important;
   border-color: var(--border) !important;
   box-shadow: var(--shadow) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .topbar,
+:root[data-theme="dark"] app-root :is(.topbar,
   .teacher-topbar,
   .course-shell > header,
   .sidebar,
-  .teacher-sidebar
-) {
+  .teacher-sidebar) {
   background-color: var(--header-bg) !important;
   color: var(--text-primary) !important;
   border-color: var(--border) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  strong
-) {
+:root[data-theme="dark"] app-root :is(h1, h2, h3, h4, h5, h6, strong) {
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root [class] :is(h1, h2, h3, h4, h5, h6, strong) {
+:root[data-theme="dark"] app-root [class] :is(h1, h2, h3, h4, h5, h6, strong) {
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root [class] :is(p, small, label, td, th) {
+:root[data-theme="dark"] app-root [class] :is(p, small, label, td, th) {
   color: var(--text-secondary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(input, select, textarea, .ant-input, .ant-select-selector) {
+:root[data-theme="dark"] app-root :is(input, select, textarea, .ant-input, .ant-select-selector) {
   background-color: var(--input-bg) !important;
   color: var(--input-text) !important;
   border-color: var(--input-border) !important;
 }
 
-:root[data-theme='dark'] app-root :is(input, textarea)::placeholder {
+:root[data-theme="dark"] app-root :is(input, textarea)::placeholder {
   color: var(--text-muted) !important;
 }
 
-:root[data-theme='dark'] app-root option {
+:root[data-theme="dark"] app-root option {
   background: var(--surface) !important;
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .main-tabs a,
+:root[data-theme="dark"] app-root :is(.main-tabs a,
   .teacher-sidebar a,
   .settings-tabs button,
   .brand,
@@ -178,234 +165,213 @@ app-root {
   .notification-copy p,
   .notification-copy time,
   .notification-heading span,
-  .empty-notifications
-) {
+  .empty-notifications) {
   color: var(--text-secondary) !important;
 }
 
-:root[data-theme='dark'] app-root .brand-accent {
+:root[data-theme="dark"] app-root .brand-accent {
   color: var(--primary) !important;
 }
 
-:root[data-theme='dark'] app-root .icon-button:hover {
+:root[data-theme="dark"] app-root .icon-button:hover {
   color: var(--primary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .main-tabs a:hover,
+:root[data-theme="dark"] app-root :is(.main-tabs a:hover,
   .main-tabs a.active,
   .teacher-sidebar a.active,
   .settings-tabs button.active,
   .profile-trigger:hover,
-  .profile-trigger[aria-expanded='true']
-) {
+  .profile-trigger[aria-expanded="true"]) {
   background-color: var(--surface-hover) !important;
   color: var(--primary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .notification-heading,
+:root[data-theme="dark"] app-root :is(.notification-heading,
   .notification-item,
   .notification-item.unread,
   .profile-menu a,
-  .profile-menu button
-) {
+  .profile-menu button) {
   border-color: var(--border) !important;
   color: var(--text-secondary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .notification-heading h2,
+:root[data-theme="dark"] app-root :is(.notification-heading h2,
   .notification-copy p,
   .notification-item p,
   .profile-menu a,
-  .profile-menu button
-) {
+  .profile-menu button) {
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .notification-item:hover,
-  .profile-menu a:hover
-) {
+:root[data-theme="dark"] app-root :is(.notification-item:hover, .profile-menu a:hover) {
   background-color: var(--surface-hover) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .welcome-section,
+:root[data-theme="dark"] app-root :is(.welcome-section,
   .course-category,
   .avatar-row,
-  .settings-tabs button.active
-) {
+  .settings-tabs button.active) {
   background-color: var(--surface-secondary) !important;
   border-color: var(--border) !important;
 }
 
-:root[data-theme='dark'] app-root .welcome-section h1,
-:root[data-theme='dark'] app-root .welcome-section p {
+:root[data-theme="dark"] app-root .welcome-section h1,
+:root[data-theme="dark"] app-root .welcome-section p {
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(.progress-track, .bar-track) {
+:root[data-theme="dark"] app-root :is(.progress-track, .bar-track) {
   background-color: var(--surface-secondary) !important;
   box-shadow: inset 0 0 0 1px var(--border) !important;
 }
 
-:root[data-theme='dark'] app-root :is(table, .ant-table) {
+:root[data-theme="dark"] app-root :is(table, .ant-table) {
   background: var(--surface) !important;
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(th, .ant-table-thead > tr > th) {
+:root[data-theme="dark"] app-root :is(th, .ant-table-thead > tr > th) {
   background: var(--surface-secondary) !important;
   color: var(--text-primary) !important;
   border-color: var(--border) !important;
 }
 
-:root[data-theme='dark'] app-root :is(td, .ant-table-tbody > tr > td) {
+:root[data-theme="dark"] app-root :is(td, .ant-table-tbody > tr > td) {
   background: var(--surface) !important;
   color: var(--text-secondary) !important;
   border-color: var(--border) !important;
 }
 
-:root[data-theme='dark'] app-root tr:hover > td {
+:root[data-theme="dark"] app-root tr:hover>td {
   background: var(--surface-hover) !important;
 }
 
-:root[data-theme='dark'] :is(.ant-modal-content, .ant-modal-header, .ant-select-dropdown, .ant-dropdown-menu) {
+:root[data-theme="dark"] :is(.ant-modal-content,
+  .ant-modal-header,
+  .ant-select-dropdown,
+  .ant-dropdown-menu) {
   background: var(--surface) !important;
   color: var(--text-primary) !important;
   border-color: var(--border) !important;
 }
 
-:root[data-theme='dark'] :is(.ant-modal-title, .ant-modal-confirm-title, .ant-modal-confirm-content) {
+:root[data-theme="dark"] :is(.ant-modal-title, .ant-modal-confirm-title, .ant-modal-confirm-content) {
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .pagination-course,
+:root[data-theme="dark"] app-root :is(.pagination-course,
   .pagination,
   .pagination-footer,
   .paging-bar,
-  .record-count
-) {
+  .record-count) {
   color: var(--text-secondary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .pagination button,
-  .pagination-footer button
-) {
+:root[data-theme="dark"] app-root :is(.pagination button, .pagination-footer button) {
   background: var(--surface);
   border-color: var(--border);
   color: var(--text-primary);
 }
 
-:root[data-theme='dark'] app-root :is(
-  .ant-pagination-item,
+:root[data-theme="dark"] app-root :is(.ant-pagination-item,
   .ant-pagination-prev .ant-pagination-item-link,
-  .ant-pagination-next .ant-pagination-item-link
-) {
+  .ant-pagination-next .ant-pagination-item-link) {
   background: var(--surface) !important;
   border-color: var(--border) !important;
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root .ant-pagination-item-active {
+:root[data-theme="dark"] app-root .ant-pagination-item-active {
   background: var(--primary) !important;
   border-color: var(--primary) !important;
 }
 
-:root[data-theme='dark'] app-root .ant-pagination-item-active a {
+:root[data-theme="dark"] app-root .ant-pagination-item-active a {
   color: #ffffff !important;
 }
 
-:root[data-theme='dark'] app-root .ant-pagination-disabled .ant-pagination-item-link {
+:root[data-theme="dark"] app-root .ant-pagination-disabled .ant-pagination-item-link {
   background: var(--surface-secondary) !important;
   color: var(--text-muted) !important;
 }
 
-:root[data-theme='dark'] app-root .ant-select-selector {
+:root[data-theme="dark"] app-root .ant-select-selector {
   background: var(--input-bg) !important;
   border-color: var(--input-border) !important;
   color: var(--input-text) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .ant-table,
+:root[data-theme="dark"] app-root :is(.ant-table,
   .ant-table-container,
   .ant-table-cell-fix-left,
   .ant-table-cell-fix-right,
   .ant-table-thead > tr > th,
-  .ant-table-tbody > tr > td
-) {
+  .ant-table-tbody > tr > td) {
   border-color: var(--border) !important;
 }
 
-:root[data-theme='dark'] app-root .ant-table-tbody > tr:hover > td {
+:root[data-theme="dark"] app-root .ant-table-tbody>tr:hover>td {
   background: var(--surface-hover) !important;
 }
 
-:root[data-theme='dark'] app-root :is(.success-message, .success-message *) {
+:root[data-theme="dark"] app-root :is(.success-message, .success-message *) {
   color: #86efac !important;
 }
 
-:root[data-theme='dark'] app-root :is(.error-message, .error-message *) {
+:root[data-theme="dark"] app-root :is(.error-message, .error-message *) {
   color: #fecaca !important;
 }
 
-:root[data-theme='dark'] app-root :is(app-admin-users, app-admin-enrollments) :is(
-  .filters input,
+:root[data-theme="dark"] app-root :is(app-admin-users, app-admin-enrollments) :is(.filters input,
   .filters select,
   .table-wrap select,
   .progress-cell input,
-  .lessons
-) {
+  .lessons) {
   border-color: var(--input-border) !important;
   background: var(--input-bg) !important;
   color: var(--input-text) !important;
 }
 
-:root[data-theme='dark'] app-root :is(app-admin-users, app-admin-enrollments) .table-wrap {
+:root[data-theme="dark"] app-root :is(app-admin-users, app-admin-enrollments) .table-wrap {
   border-color: var(--border) !important;
   background: var(--surface) !important;
 }
 
-:root[data-theme='dark'] app-root :is(app-admin-users, app-admin-enrollments) th {
+:root[data-theme="dark"] app-root :is(app-admin-users, app-admin-enrollments) th {
   border-color: var(--border) !important;
   background: var(--surface-secondary) !important;
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(app-admin-users, app-admin-enrollments) td {
+:root[data-theme="dark"] app-root :is(app-admin-users, app-admin-enrollments) td {
   border-color: var(--border) !important;
   background: var(--surface) !important;
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(app-admin-users, app-admin-enrollments) footer button,
-:root[data-theme='dark'] app-root app-admin-users td button:not(.danger),
-:root[data-theme='dark'] app-root app-admin-users .modal-actions > button:not(.primary) {
+:root[data-theme="dark"] app-root :is(app-admin-users, app-admin-enrollments) footer button,
+:root[data-theme="dark"] app-root app-admin-users td button:not(.danger),
+:root[data-theme="dark"] app-root app-admin-users .modal-actions>button:not(.primary) {
   border-color: var(--border) !important;
   background: var(--surface-secondary) !important;
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root app-admin-users .danger {
+:root[data-theme="dark"] app-root app-admin-users .danger {
   border-color: #7f1d1d !important;
   background: #451d27 !important;
   color: #fca5a5 !important;
 }
 
-:root[data-theme='dark'] app-root :is(app-login, app-register) .header,
-:root[data-theme='dark'] app-root :is(app-login, app-register) .main-content {
+:root[data-theme="dark"] app-root :is(app-login, app-register) .header,
+:root[data-theme="dark"] app-root :is(app-login, app-register) .main-content {
   border-color: var(--border) !important;
   background: var(--surface) !important;
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root app-student-layouts :is(
-  .course-section,
+:root[data-theme="dark"] app-root app-student-layouts :is(.course-section,
   .curriculum,
   .lesson-content,
   .lesson-list,
@@ -415,72 +381,71 @@ app-root {
   .search-box,
   .term-chip,
   .exam-details,
-  .deadline-row
-) {
+  .deadline-row) {
   border-color: var(--border) !important;
   background: var(--surface) !important;
   color: var(--text-primary) !important;
   box-shadow: var(--shadow);
 }
 
-:root[data-theme='dark'] app-root app-student-layouts :is(
-  .search-box input,
+:root[data-theme="dark"] app-root app-student-layouts :is(.search-box input,
   .catalog-filters button:not(.active),
   .catalog-filters select,
   .course-picker select,
   .lesson-list button,
   .lesson-controls button,
-  .section-toggle
-) {
+  .section-toggle) {
   border-color: var(--input-border) !important;
   background: var(--input-bg) !important;
   color: var(--input-text) !important;
 }
 
-:root[data-theme='dark'] app-root app-student-layouts .lesson-list button.active,
-:root[data-theme='dark'] app-root app-student-layouts .catalog-filters button.active {
+:root[data-theme="dark"] app-root app-student-layouts .lesson-list button.active,
+:root[data-theme="dark"] app-root app-student-layouts .catalog-filters button.active {
   border-color: var(--primary) !important;
   background: var(--surface-hover) !important;
   color: var(--primary) !important;
 }
 
-:root[data-theme='dark'] app-root app-teacher-dashboard :is(.latest, .quick-actions) {
+:root[data-theme="dark"] app-root app-teacher-dashboard :is(.latest, .quick-actions) {
   border-color: var(--border) !important;
   background: var(--surface) !important;
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root app-teacher-dashboard .assignment-note {
+:root[data-theme="dark"] app-root app-teacher-dashboard .assignment-note {
   border-color: #785c22 !important;
   background: #3d331b !important;
   color: #fcd34d !important;
 }
 
-:root[data-theme='dark'] app-root app-teacher-lessons .profile-help {
+:root[data-theme="dark"] app-root app-teacher-lessons .profile-help {
   border-color: #785c22 !important;
   background: #3d331b !important;
   color: #fcd34d !important;
 }
 
-:root[data-theme='dark'] app-root app-teacher-lessons .approval-note {
+:root[data-theme="dark"] app-root app-teacher-lessons .approval-note {
   border-color: var(--border) !important;
   background: var(--surface-secondary) !important;
   color: var(--text-secondary) !important;
 }
 
-:root[data-theme='dark'] app-root app-teacher-lessons :is(.error, .notice) {
+:root[data-theme="dark"] app-root app-teacher-lessons :is(.error, .notice) {
   border-color: var(--border) !important;
   background: var(--surface-secondary) !important;
   color: var(--text-primary) !important;
 }
 
 button {
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 /* Refined dark surfaces for student learning pages */
-:root[data-theme='dark'] app-root :is(
-  .course-header,
+:root[data-theme="dark"] app-root :is(.course-header,
   .course-summary,
   .curriculum,
   .lesson-content,
@@ -490,58 +455,50 @@ button {
   .course-card,
   .course-section,
   .state-card,
-  .empty-state
-) {
+  .empty-state) {
   border-color: var(--border) !important;
   background: var(--surface) !important;
   color: var(--text-primary) !important;
   box-shadow: var(--shadow) !important;
 }
 
-:root[data-theme='dark'] app-root .course-header {
+:root[data-theme="dark"] app-root .course-header {
   background: linear-gradient(135deg, #111d2e 0%, #17243a 100%) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .course-body,
+:root[data-theme="dark"] app-root :is(.course-body,
   .lesson-row,
   .section-toggle,
   .course-summary,
   .approval-notice,
   .progress-track,
-  .category-tabs
-) {
+  .category-tabs) {
   border-color: var(--border) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .course-body,
+:root[data-theme="dark"] app-root :is(.course-body,
   .lesson-row,
   .section-toggle,
   .course-summary,
   .workspace-header,
   .summary-card,
   .state-card,
-  .empty-state
-) {
+  .empty-state) {
   background: var(--surface) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .course-body h3,
+:root[data-theme="dark"] app-root :is(.course-body h3,
   .course-summary strong,
   .lesson-title,
   .section-title,
   .workspace h1,
   .empty-state h1,
   .course-header h1,
-  .summary-card strong
-) {
+  .summary-card strong) {
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .course-description,
+:root[data-theme="dark"] app-root :is(.course-description,
   .course-meta,
   .progress-heading,
   .summary-item small,
@@ -552,102 +509,298 @@ button {
   .lesson-row small,
   .section-toggle small,
   .empty-state p,
-  .state-card
-) {
+  .state-card) {
   color: var(--text-secondary) !important;
 }
 
-:root[data-theme='dark'] app-root :is(
-  .course-art.violet,
-  .course-art.orange,
-  .course-art.blue
-) {
-  filter: saturate(.82) brightness(.72);
+:root[data-theme="dark"] app-root :is(.course-art.violet, .course-art.orange, .course-art.blue) {
+  filter: saturate(0.82) brightness(0.72);
   border-bottom: 1px solid var(--border);
 }
 
-:root[data-theme='dark'] app-root :is(
-  .course-art-label,
-  .category-pill,
-  .tag
-) {
+:root[data-theme="dark"] app-root :is(.course-art-label, .category-pill, .tag) {
   border-color: var(--border) !important;
-  background: rgba(17, 29, 46, .92) !important;
+  background: rgba(17, 29, 46, 0.92) !important;
   color: var(--text-primary) !important;
 }
 
-:root[data-theme='dark'] app-root .category-tag {
+:root[data-theme="dark"] app-root .category-tag {
   border-color: #27614f !important;
   background: #17382f !important;
   color: #79d7b5 !important;
 }
 
-:root[data-theme='dark'] app-root .progress-track,
-:root[data-theme='dark'] app-root .bar-track {
+:root[data-theme="dark"] app-root .progress-track,
+:root[data-theme="dark"] app-root .bar-track {
   background: #22344f !important;
   box-shadow: none !important;
 }
 
-:root[data-theme='dark'] app-root .lesson-row:not(:disabled):hover,
-:root[data-theme='dark'] app-root .section-toggle:hover,
-:root[data-theme='dark'] app-root .category-tabs button:hover {
+:root[data-theme="dark"] app-root .lesson-row:not(:disabled):hover,
+:root[data-theme="dark"] app-root .section-toggle:hover,
+:root[data-theme="dark"] app-root .category-tabs button:hover {
   background: var(--surface-hover) !important;
 }
 
-:root[data-theme='dark'] app-root .lesson-row.active,
-:root[data-theme='dark'] app-root .section-toggle.active {
+:root[data-theme="dark"] app-root .lesson-row.active,
+:root[data-theme="dark"] app-root .section-toggle.active {
   background: #1b2e49 !important;
   color: var(--primary) !important;
 }
 
-:root[data-theme='dark'] app-root .workspace-header {
+:root[data-theme="dark"] app-root .workspace-header {
   background: linear-gradient(135deg, #111d2e 0%, #17243a 100%) !important;
 }
 
-:root[data-theme='dark'] app-root .course-completion,
-:root[data-theme='dark'] app-root .empty-state,
-:root[data-theme='dark'] app-root .state-card {
+:root[data-theme="dark"] app-root .course-completion,
+:root[data-theme="dark"] app-root .empty-state,
+:root[data-theme="dark"] app-root .state-card {
   border-color: var(--border) !important;
   background: var(--surface) !important;
 }
 
-:root[data-theme='dark'] app-root .approval-notice,
-:root[data-theme='dark'] app-root .pending-banner {
+:root[data-theme="dark"] app-root .approval-notice,
+:root[data-theme="dark"] app-root .pending-banner {
   border-color: #675127 !important;
   background: #332918 !important;
   color: #f8d67b !important;
 }
 
-:root[data-theme='dark'] app-root :is(.approval-notice p, .pending-banner a) {
+:root[data-theme="dark"] app-root :is(.approval-notice p, .pending-banner a) {
   color: #e9c96f !important;
 }
 
-:root[data-theme='dark'] app-root .success-message {
+:root[data-theme="dark"] app-root .success-message {
   border: 1px solid #285846;
   background: #17382f !important;
   color: #86efac !important;
 }
 
-:root[data-theme='dark'] app-root .error-message,
-:root[data-theme='dark'] app-root .error-state {
+:root[data-theme="dark"] app-root .error-message,
+:root[data-theme="dark"] app-root .error-state {
   border: 1px solid #672b36;
   background: #351820 !important;
   color: #fecaca !important;
 }
 
-:root[data-theme='dark'] app-root :is(.button.primary, .action, .lesson-controls .complete-button) {
+:root[data-theme="dark"] app-root :is(.button.primary, .action, .lesson-controls .complete-button) {
   border-color: #568fee !important;
   background: #316dcc !important;
   color: #ffffff !important;
-  box-shadow: 0 8px 18px rgba(49, 109, 204, .20) !important;
+  box-shadow: 0 8px 18px rgba(49, 109, 204, 0.2) !important;
 }
 
-:root[data-theme='dark'] app-root :is(.button.primary, .action, .lesson-controls .complete-button):hover {
+:root[data-theme="dark"] app-root :is(.button.primary, .action, .lesson-controls .complete-button):hover {
   background: #3d7de0 !important;
 }
 
-:root[data-theme='dark'] app-root :is(.button.secondary, .lesson-controls button:not(.complete-button)) {
+:root[data-theme="dark"] app-root :is(.button.secondary, .lesson-controls button:not(.complete-button)) {
   border-color: var(--border) !important;
   background: var(--surface-secondary) !important;
   color: var(--text-primary) !important;
+}
+
+/* Keep NG-ZORRO tabs readable when the default light theme is active. */
+:root[data-theme="dark"] app-root .ant-tabs .ant-tabs-tab,
+:root[data-theme="dark"] app-root .ant-tabs .ant-tabs-tab-btn {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] app-root .ant-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--primary) !important;
+}
+
+:root[data-theme="dark"] app-root .ant-tabs .ant-tabs-nav::before {
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"] app-root .ant-tabs .ant-tabs-ink-bar {
+  background: var(--primary) !important;
+}
+
+/* The role page has several light-only component colors that out-rank
+   the shared table theme. Override those surfaces and labels in dark mode. */
+:root[data-theme="dark"] app-root .roles-page :is(.heading-copy h1,
+  .toolbar h2,
+  .summary-card strong,
+  .role-name,
+  .empty-state strong,
+  .table-footer b) {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] app-root .roles-page :is(.heading-copy p,
+  .summary-label,
+  .description-text,
+  .muted,
+  .table-footer,
+  .modal-intro p) {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] app-root .roles-page :is(.summary-card, .content-card) {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+:root[data-theme="dark"] app-root .roles-page :is(.role-code, .permission-chip) {
+  border-color: var(--border) !important;
+  background: var(--surface-secondary) !important;
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] app-root .roles-page .permission-more {
+  color: var(--primary) !important;
+}
+
+:root[data-theme="dark"] app-root .roles-page .status-pill.active {
+  background: #123c30 !important;
+  color: #86efac !important;
+}
+
+:root[data-theme="dark"] app-root .roles-page .status-pill.inactive {
+  background: var(--surface-secondary) !important;
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] app-root .roles-page :is(.search-box button, .row-actions button:not([nzDanger])) {
+  border-color: var(--border) !important;
+  background: var(--surface-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] app-root .roles-page :is(.row-actions button[nzDanger], .row-actions button.ant-btn-dangerous) {
+  border-color: #7f1d1d !important;
+  background: #451d27 !important;
+  color: #fca5a5 !important;
+}
+
+/* NG-ZORRO portals modal content and dropdowns outside app-root. */
+:root[data-theme="dark"] .ant-modal-root :is(.ant-modal-content,
+  .ant-modal-header,
+  .ant-modal-body,
+  .ant-modal-footer) {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root :is(.ant-modal-title,
+  .ant-modal-confirm-title,
+  .ant-modal-confirm-content,
+  .ant-form-item-label > label,
+  .ant-form-item-control,
+  .ant-form-item-control-input,
+  .ant-form-item-explain,
+  nz-form-label,
+  label) {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root .ant-modal-close {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-mask {
+  background-color: rgba(2, 8, 23, 0.72) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root :is(input, textarea, .ant-input, .ant-select-selector, .ant-picker) {
+  border-color: var(--input-border) !important;
+  background: var(--input-bg) !important;
+  color: var(--input-text) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root :is(input, textarea, .ant-input)::placeholder,
+:root[data-theme="dark"] .ant-modal-root .ant-select-selection-placeholder,
+:root[data-theme="dark"] .ant-modal-root .ant-picker-input>input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root :is(.ant-select-selection-item,
+  .ant-select-arrow,
+  .ant-picker-input > input,
+  .ant-picker-suffix,
+  .ant-picker-clear) {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root .ant-select-selection-item {
+  border-color: var(--border) !important;
+  background: var(--surface-secondary) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root :is(.ant-input-disabled,
+  .ant-select-disabled .ant-select-selector,
+  .ant-picker-disabled) {
+  border-color: var(--border) !important;
+  background: var(--surface-secondary) !important;
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root .ant-btn-default {
+  border-color: var(--border) !important;
+  background: var(--surface-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root .ant-btn-default:hover {
+  border-color: var(--primary) !important;
+  background: var(--surface-hover) !important;
+  color: var(--primary) !important;
+}
+
+:root[data-theme="dark"] :is(.ant-select-dropdown, .ant-picker-dropdown) {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+:root[data-theme="dark"] .ant-select-dropdown :is(.ant-select-item, .ant-select-item-option-content) {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] .ant-select-dropdown .ant-select-item-option-active:not(.ant-select-item-option-disabled),
+:root[data-theme="dark"] .ant-picker-dropdown .ant-picker-cell:hover .ant-picker-cell-inner {
+  background: var(--surface-hover) !important;
+}
+
+:root[data-theme="dark"] .ant-select-dropdown .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background: var(--surface-secondary) !important;
+  color: var(--primary) !important;
+}
+
+:root[data-theme="dark"] .ant-picker-dropdown :is(.ant-picker-panel,
+  .ant-picker-header,
+  .ant-picker-content th,
+  .ant-picker-cell,
+  .ant-picker-time-panel) {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .ant-picker-dropdown :is(.ant-picker-header button,
+  .ant-picker-header-view,
+  .ant-picker-cell-in-view,
+  .ant-picker-today-btn) {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root .ant-form-item-explain-error {
+  color: #ff8f9a !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root .ant-checkbox-inner,
+:root[data-theme="dark"] .ant-modal-root .ant-radio-inner {
+  border-color: var(--input-border) !important;
+  background: var(--input-bg) !important;
+}
+
+:root[data-theme="dark"] .ant-modal-root :is(.ant-checkbox-checked .ant-checkbox-inner,
+  .ant-radio-checked .ant-radio-inner) {
+  border-color: var(--primary) !important;
+  background: var(--primary) !important;
 }

@@ -29,16 +29,39 @@ header p:last-child {
 
 .filters {
     display: flex;
+    align-items: center;
     gap: 9px;
     margin: 18px 0 14px;
 }
 
-.filters input {
+.filters > input {
     flex: 1;
 }
 
-.filters input,
-.filters select,
+.filters > input,
+.filters > select,
+.filters > .course-select-wrap,
+.filters > button {
+    height: 50px;
+    box-sizing: border-box;
+}
+
+.course-select-wrap {
+    position: relative;
+    flex: 0 0 220px;
+    width: 220px;
+    min-width: 220px;
+    height: 50px;
+}
+
+.course-select-wrap nz-select {
+    display: block;
+    width: 100%;
+    height: 50px;
+}
+
+.filters > input,
+.filters > select,
 .table-wrap select,
 .progress-cell input,
 .lessons {
@@ -47,6 +70,25 @@ header p:last-child {
     border: 1px solid #d8e0ea;
     border-radius: 7px;
     background: #fff;
+}
+
+:host ::ng-deep .course-select-wrap .ant-select-selector {
+    height: 50px !important;
+    box-sizing: border-box;
+}
+
+:host ::ng-deep .course-select-wrap .ant-select-selection-item,
+:host ::ng-deep .course-select-wrap .ant-select-selection-placeholder {
+    line-height: 48px !important;
+}
+
+:host ::ng-deep .course-select-wrap .ant-select-selection-search-input {
+    height: 48px !important;
+    line-height: 48px !important;
+}
+
+:host ::ng-deep .course-select-wrap.has-clear .ant-select-selection-search {
+    right: 58px !important;
 }
 
 .filters button,
@@ -58,6 +100,26 @@ header p:last-child {
     color: #fff;
     font-weight: 700;
     cursor: pointer;
+}
+
+.filters .course-select-clear {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    right: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #667085;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
 }
 
 .table-wrap {
@@ -98,6 +160,35 @@ td small {
     display: flex;
     align-items: center;
     gap: 4px;
+    margin-top: 6px;
+}
+
+.progress-overview {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 130px;
+}
+
+.progress-track {
+    width: 90px;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e8edf3;
+}
+
+.progress-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #2563eb;
+    transition: width 0.2s ease;
+}
+
+.progress-overview strong,
+td > strong {
+    white-space: nowrap;
 }
 
 .progress-cell input {
@@ -156,8 +247,19 @@ footer button:disabled {
         flex-wrap: wrap;
     }
 
-    .filters input {
+    .filters > input {
         flex-basis: 100%;
+    }
+}
+
+@media (max-width: 1000px) {
+    .filters {
+        flex-wrap: wrap;
+    }
+
+    .filters > input {
+        flex: 1 0 100%;
+        min-width: 0;
     }
 }
 
@@ -191,7 +293,7 @@ footer button:disabled {
     color: var(--text-primary);
 }
 
-:host-context(:root[data-theme='dark']) .filters input,
+:host-context(:root[data-theme='dark']) .filters > input,
 :host-context(:root[data-theme='dark']) .filters select,
 :host-context(:root[data-theme='dark']) .table-wrap select,
 :host-context(:root[data-theme='dark']) .progress-cell input,
@@ -199,6 +301,26 @@ footer button:disabled {
     border-color: var(--input-border);
     background: var(--input-bg);
     color: var(--input-text);
+}
+
+:host-context(:root[data-theme='dark']) ::ng-deep .course-select-wrap .ant-select-selector {
+    border-color: var(--input-border) !important;
+    background: var(--input-bg) !important;
+    color: var(--input-text) !important;
+}
+
+:host-context(:root[data-theme='dark']) ::ng-deep .course-select-wrap .ant-select-selection-item,
+:host-context(:root[data-theme='dark']) ::ng-deep .course-select-wrap .ant-select-selection-search-input {
+    color: var(--input-text) !important;
+}
+
+:host-context(:root[data-theme='dark']) ::ng-deep .course-select-wrap .ant-select-selection-placeholder {
+    color: var(--text-muted) !important;
+}
+
+:host-context(:root[data-theme='dark']) ::ng-deep .course-select-wrap .ant-select-arrow,
+:host-context(:root[data-theme='dark']) .filters .course-select-clear {
+    color: var(--text-secondary);
 }
 
 :host-context(:root[data-theme='dark']) .table-wrap {

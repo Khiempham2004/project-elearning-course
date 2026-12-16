@@ -1,11 +1,12 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import {
+  AdminUser,
   AdminUsersResponse,
   CreateAdminUser,
   UpdateAdminUser,
 } from '../../models/admin-users.model';
-import { Observable } from 'rxjs';
+import { EMPTY, Observable, expand, map, reduce } from 'rxjs';
 
 interface EnrollmentResponse {
   result: {
@@ -38,6 +39,17 @@ export class AdminUsersService {
       params = params.set('status', status);
     }
     return this.http.get<AdminUsersResponse>(this.api, { params });
+  }
+  listStudentAccounts(): Observable<AdminUser[]> {
+    const listPage = (page: number) => this.list(page, 100, '', 'student');
+    return listPage(1).pipe(
+      expand((response) => {
+        const { page, totalPages } = response.result.pagination;
+        return page < totalPages ? listPage(page + 1) : EMPTY;
+      }),
+      map((response) => response.result.data),
+      reduce((accounts, page) => [...accounts, ...page], [] as AdminUser[]),
+    );
   }
   create(payload: CreateAdminUser): Observable<any> {
     return this.http.post<any>(this.api, payload);

@@ -13,8 +13,16 @@ const listEnrollments = async (req, res) => {
         );
         const filter = {};
         // Lọc theo trạng thái
-        if (["NotStarted", "InProgress", "Completed", "active", "completed", "cancelled"].includes(req.query.status))
-            filter.status = req.query.status;
+        const statusFilters = {
+            NotStarted: ["NotStarted"],
+            InProgress: ["InProgress", "active"],
+            active: ["InProgress", "active"],
+            Completed: ["Completed", "completed"],
+            completed: ["Completed", "completed"],
+            cancelled: ["cancelled"],
+        };
+        if (Object.prototype.hasOwnProperty.call(statusFilters, req.query.status))
+            filter.status = { $in: statusFilters[req.query.status] };
           // Lọc theo khóa học
         if (
             req.query.courseId &&
@@ -43,6 +51,7 @@ const listEnrollments = async (req, res) => {
             Enrollment.find(filter)
                 .populate("studentId", "userName email role")
                 .populate("courseId", "courseCode courseName teacherName")
+                .populate("lastLessonId", "title")
                 .sort({ enrolledAt: -1 })
                 .skip((page - 1) * limit)
                 .limit(limit)

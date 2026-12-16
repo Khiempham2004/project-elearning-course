@@ -7,6 +7,11 @@ const studentSchema = new mongoose.Schema(
             required: true,
             unique: true,
         },
+        userId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Auth',
+            default: undefined,
+        },
         studentName: {
             type: String,
             required: true,
@@ -43,6 +48,8 @@ const studentSchema = new mongoose.Schema(
         timestamps: true,
     }
 );
+
+studentSchema.index({ userId: 1 }, { unique: true, sparse: true });
 
 const StudentModel = mongoose.model('Student', studentSchema);
 

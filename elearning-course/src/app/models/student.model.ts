@@ -1,7 +1,16 @@
 export type StudentGender = 'Nam' | 'Nữ';
 
+export interface StudentAccount {
+  _id: string;
+  userName: string;
+  email: string;
+  role: 'student';
+  status: boolean;
+}
+
 export interface Student {
   _id: string;
+  userId?: StudentAccount | string | null;
   studentCode: string;
   studentName: string;
   phone: string;
@@ -16,6 +25,7 @@ export interface Student {
 
 // Dữ liệu gửi lên khi tạo học viên
 export interface CreateStudentRequest {
+  userId?: string | null;
   studentCode: string;
   studentName: string;
   phone: string;

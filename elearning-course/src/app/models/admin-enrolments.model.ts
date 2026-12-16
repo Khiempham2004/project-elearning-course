@@ -21,6 +21,11 @@ export interface EnrollmentCourse {
   // sau khi kiểm tra Course Schema
 }
 
+export interface EnrollmentLesson {
+  _id: string;
+  title: string;
+}
+
 export interface AdminEnrollment {
   _id: string;
   studentId: string | EnrollmentStudent;
@@ -31,7 +36,7 @@ export interface AdminEnrollment {
   completedLessons: number;
   totalLessons: number;
   completedLessonIds: string[];
-  lastLessonId: string | null;
+  lastLessonId: string | EnrollmentLesson | null;
   enrolledAt: string;
   completedAt: string | null;
   createdAt: string;

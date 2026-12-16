@@ -1,5 +1,23 @@
 const mongoose = require('mongoose');
 const StudentModel = require('../models/student.model.js');
+const Auth = require('../models/auth.model.js');
+
+const resolveStudentAccount = async (userId) => {
+    if (userId === undefined || userId === null || userId === '') return null;
+    if (typeof userId !== 'string' || !mongoose.Types.ObjectId.isValid(userId)) {
+        const error = new Error('Tài khoản học viên không hợp lệ');
+        error.status = 400;
+        throw error;
+    }
+
+    const account = await Auth.findOne({ _id: userId, role: 'student' }).select('_id');
+    if (!account) {
+        const error = new Error('Chỉ có thể liên kết tài khoản có role học viên');
+        error.status = 400;
+        throw error;
+    }
+    return account._id;
+};
 
 const getAllStudents = async (req, res) => {
     try {
@@ -17,7 +35,8 @@ const getAllStudents = async (req, res) => {
             };
         }
         const [students, totalStudents] = await Promise.all([
-            StudentModel.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+            StudentModel.find(filter).populate('userId', 'userName email role status')
+                .sort({ createdAt: -1 }).skip(skip).limit(limit),
             StudentModel.countDocuments(filter),
         ]);
         return res.status(200).json({
@@ -43,7 +62,8 @@ const getStudentById = async (req, res) => {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ message: 'ID học sinh không hợp lệ' });
         }
-        const student = await StudentModel.findById(req.params.id);
+        const student = await StudentModel.findById(req.params.id)
+            .populate('userId', 'userName email role status');
         if (!student) return res.status(404).json({ message: 'Không tìm thấy học sinh' });
         return res.status(200).json({ data: student, message: 'Lấy học sinh thành công' });
     } catch (error) {
@@ -54,7 +74,7 @@ const getStudentById = async (req, res) => {
 
 const createStudent = async (req, res) => {
     try {
-        const { studentCode, studentName, ...studentDetails } = req.body || {};
+        const { studentCode, studentName, userId, ...studentDetails } = req.body || {};
         const normalizedStudentCode = typeof studentCode === 'string' ? studentCode.trim() : '';
         const normalizedStudentName = typeof studentName === 'string' ? studentName.trim() : '';
 
@@ -65,18 +85,21 @@ const createStudent = async (req, res) => {
             });
         }
 
+        const linkedUserId = await resolveStudentAccount(userId);
         const student = await StudentModel.create({
             ...studentDetails,
+            ...(linkedUserId ? { userId: linkedUserId } : {}),
             studentCode: normalizedStudentCode,
             studentName: normalizedStudentName,
         });
-        console.log('student : ', student);
 
+        await student.populate('userId', 'userName email role status');
         return res.status(201).json({ data: student, message: 'Tạo học sinh thành công' });
     } catch (error) {
         if (error.code === 11000) {
-            return res.status(409).json({ message: 'Mã học sinh đã tồn tại', error: error.message });
+            return res.status(409).json({ message: 'Mã học viên, email hoặc tài khoản LMS đã được sử dụng', error: error.message });
         }
+        if (error.status) return res.status(error.status).json({ message: error.message });
         if (error.name === 'ValidationError' || error.name === 'CastError') {
             return res.status(400).json({ message: 'Dữ liệu học sinh không hợp lệ', error: error.message });
         }
@@ -90,14 +113,30 @@ const updateStudent = async (req, res) => {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({ message: 'ID học sinh không hợp lệ' });
         }
-        const student = await StudentModel.findByIdAndUpdate(req.params.id, req.body, {
+        const updates = { ...(req.body || {}) };
+        const hasUserId = Object.prototype.hasOwnProperty.call(updates, 'userId');
+        const requestedUserId = updates.userId;
+        delete updates.userId;
+
+        const updateDocument = { $set: updates };
+        if (hasUserId) {
+            const linkedUserId = await resolveStudentAccount(requestedUserId);
+            if (linkedUserId) updateDocument.$set.userId = linkedUserId;
+            else updateDocument.$unset = { userId: 1 };
+        }
+
+        const student = await StudentModel.findByIdAndUpdate(req.params.id, updateDocument, {
             new: true,
             runValidators: true,
-        });
+        }).populate('userId', 'userName email role status');
         if (!student) return res.status(404).json({ message: 'Không tìm thấy học sinh' });
         return res.status(200).json({ data: student, message: 'Cập nhật học sinh thành công' });
     } catch (error) {
-        if (error.code === 11000 || error.name === 'ValidationError' || error.name === 'CastError') {
+        if (error.code === 11000) {
+            return res.status(409).json({ message: 'Mã học viên, email hoặc tài khoản LMS đã được sử dụng', error: error.message });
+        }
+        if (error.status) return res.status(error.status).json({ message: error.message });
+        if (error.name === 'ValidationError' || error.name === 'CastError') {
             return res.status(400).json({ message: 'Dữ liệu cập nhật không hợp lệ hoặc mã học sinh đã tồn tại', error: error.message });
         }
         console.error(error);

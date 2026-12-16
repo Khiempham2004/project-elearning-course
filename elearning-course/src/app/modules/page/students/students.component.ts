@@ -21,7 +21,9 @@ import { NzPaginationModule } from 'ng-zorro-antd/pagination';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { StudentsService } from '../../../core/services/students.service';
 import { NzDatePickerComponent } from 'ng-zorro-antd/date-picker';
-import { StudentListResponse, StudentListResult } from '../../../models/student.model';
+import { StudentListResponse } from '../../../models/student.model';
+import { AdminUsersService } from '../../admin-users/admin-users.service';
+import { AdminUser } from '../../../models/admin-users.model';
 
 @Component({
   selector: 'app-students',
@@ -53,6 +55,9 @@ export class StudentsComponent implements OnInit {
   listOfStudent: any[] = [];
   students: any[] = [];
   filterSearchStudent: any[] = [];
+  studentAccounts: AdminUser[] = [];
+  accountLoading = false;
+  saving = false;
 
   formStudent!: FormGroup;
   studentId: any = null;
@@ -62,11 +67,13 @@ export class StudentsComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private studentService: StudentsService,
+    private adminUsersService: AdminUsersService,
     private nzMessage: NzMessageService,
     private nzModal: NzModalService,
   ) {
     this.formStudent = this.fb.group({
       studentCode: [null],
+      userId: [null],
       studentName: [null, [Validators.required]],
       phone: [null, [Validators.required]],
       email: [null],
@@ -79,6 +86,23 @@ export class StudentsComponent implements OnInit {
 
   ngOnInit() {
     this.getAllStudent();
+    this.loadStudentAccounts();
+  }
+
+  loadStudentAccounts(): void {
+    this.accountLoading = true;
+    this.adminUsersService.listStudentAccounts().subscribe({
+      next: (accounts) => {
+        this.studentAccounts = accounts;
+        this.accountLoading = false;
+      },
+      error: (error) => {
+        this.nzMessage.error(
+          error?.error?.message ?? 'Không tải được tài khoản học viên.',
+        );
+        this.accountLoading = false;
+      },
+    });
   }
 
   handleCreate() {
@@ -135,7 +159,7 @@ export class StudentsComponent implements OnInit {
           const result = res.result ?? 0;
           this.students = result.data || [];
           this.listOfStudent = [...this.students];
-          this.total = result.pagination.totalStudents ?? 0; 
+          this.total = result.pagination.totalStudents ?? 0;
         },
       });
   }
@@ -153,32 +177,27 @@ export class StudentsComponent implements OnInit {
     }
 
     const payload = this.formStudent.getRawValue();
-    if (this.status === 'CREATE') {
-      this.studentService.createStudent(payload).subscribe({
-        next: (res: any) => {
-          this.nzMessage.success('Tạo mới học viên thành công');
-          this.getAllStudent();
-        },
-        error: (err: any) => {
-          this.nzMessage.error('Tạo mới học viên thất bại', err);
-        },
-      });
-    } else {
-      this.studentService.putStudents(this.studentId, payload).subscribe({
-        next: (res: any) => {
-          this.nzMessage.success('Cập nhật học viên thành công');
-          this.getAllStudent();
-        },
-        error: (err: any) => {
-          this.nzMessage.error('Cập nhật học viên thất bại', err);
-        },
-      });
-    }
-
-    this.isStudent = false;
-    this.studentId = null;
-    this.getAllStudent();
-    this.formStudent.reset();
+    const request =
+      this.status === 'CREATE'
+        ? this.studentService.createStudent(payload)
+        : this.studentService.putStudents(this.studentId, payload);
+    this.saving = true;
+    request.subscribe({
+      next: (response: any) => {
+        this.nzMessage.success(response?.message ?? 'Đã lưu hồ sơ học viên.');
+        this.isStudent = false;
+        this.studentId = null;
+        this.formStudent.reset();
+        this.saving = false;
+        this.getAllStudent();
+      },
+      error: (error: any) => {
+        this.nzMessage.error(
+          error?.error?.message ?? 'Không lưu được hồ sơ học viên.',
+        );
+        this.saving = false;
+      },
+    });
   }
 
   handleEdit(item: any) {
@@ -194,6 +213,10 @@ export class StudentsComponent implements OnInit {
         const studentData = res?.data;
         this.formStudent.patchValue({
           studentCode: studentData.studentCode ?? '',
+          userId:
+            typeof studentData.userId === 'string'
+              ? studentData.userId
+              : (studentData.userId?._id ?? null),
           studentName: studentData.studentName ?? '',
           phone: studentData.phone ?? '',
           email: studentData.email ?? '',
@@ -241,7 +264,14 @@ export class StudentsComponent implements OnInit {
     this.studentService.getStudentById(this.studentId).subscribe({
       next: (res: any) => {
         const studentData = res?.data || res;
+        const linkedAccount = studentData.userId;
         this.formStudent.patchValue(studentData);
+        this.formStudent.patchValue({
+          userId:
+            typeof linkedAccount === 'string'
+              ? linkedAccount
+              : (linkedAccount?._id ?? null),
+        });
         this.formStudent.disable();
       },
       error: (err: any) => {

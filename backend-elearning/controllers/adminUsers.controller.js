@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 const Auth = require('../models/auth.model.js');
+const StudentModel = require('../models/student.model.js');
 
 const allowedRoles = ['admin', 'teacher', 'student', 'course', 'directory'];
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -67,6 +68,9 @@ const updateUser = async (req, res) => {
         const user = await Auth.findById(id);
         if (!user) return res.status(404).json({ message: 'Không tìm thấy tài khoản' });
         if (req.body?.role !== undefined && !allowedRoles.includes(req.body.role)) return res.status(400).json({ message: 'Role không hợp lệ' });
+        if (req.body?.role && req.body.role !== 'student' && await StudentModel.exists({ userId: user._id })) {
+            return res.status(409).json({ message: 'Gỡ liên kết hồ sơ học viên trước khi đổi role tài khoản này' });
+        }
         const disablingAdmin = user.role === 'admin' && (req.body?.status === false || (req.body?.role !== undefined && req.body.role !== 'admin'));
         if (disablingAdmin && await Auth.countDocuments({ role: 'admin', status: true }) <= 1) return res.status(409).json({ message: 'Không thể khóa hoặc hạ quyền admin hoạt động cuối cùng' });
         if (String(user._id) === String(req.user._id) && (req.body?.status === false || (req.body?.role !== undefined && req.body.role !== 'admin'))) return res.status(409).json({ message: 'Không thể tự khóa hoặc tự hạ quyền tài khoản đang đăng nhập' });
@@ -92,6 +96,9 @@ const deleteUser = async (req, res) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ message: 'ID tài khoản không hợp lệ' });
         if (String(req.user._id) === req.params.id) return res.status(409).json({ message: 'Không thể xóa tài khoản admin đang đăng nhập' });
+        if (await StudentModel.exists({ userId: req.params.id })) {
+            return res.status(409).json({ message: 'Gỡ liên kết hồ sơ học viên trước khi xóa tài khoản này' });
+        }
         const user = await Auth.findByIdAndDelete(req.params.id);
         if (!user) return res.status(404).json({ message: 'Không tìm thấy tài khoản' });
         return res.json({ message: 'Đã xóa tài khoản' });

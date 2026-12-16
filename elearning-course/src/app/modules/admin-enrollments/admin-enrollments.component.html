@@ -12,21 +12,46 @@
   <p class="error" role="alert">{{ error() }}</p>
   }
   <section class="filters">
-    <input [(ngModel)]="keyword" (keyup.enter)="search()" placeholder="Tìm học viên, email, mã hoặc tên khóa" /><select
-      [(ngModel)]="courseId" (ngModelChange)="search()">
-      <option value="">Tất cả khóa học</option>
-      @for (course of courses(); track course._id) {
-      <option [value]="course._id">
-        {{ course.courseCode }} · {{ course.courseName }}
-      </option>
+    <input [(ngModel)]="keyword" (keyup.enter)="search()" placeholder="Tìm học viên, email, mã hoặc tên khóa" />
+    <div class="course-select-wrap" [class.has-clear]="courseSearch || courseId">
+      <nz-select
+        #courseSelect
+        [ngModel]="courseId"
+        (ngModelChange)="onCourseChange($event)"
+        (nzOnSearch)="onCourseSearch($event)"
+        nzShowSearch
+        nzPlaceHolder="Tất cả khóa học"
+        [nzLoading]="coursesLoading()"
+        [nzDisabled]="coursesLoading()"
+        class="select-option-course">
+        @for (course of courses(); track course._id) {
+        <nz-option [nzValue]="course._id" [nzLabel]="course.courseCode + ' · ' + course.courseName"></nz-option>
+        }
+      </nz-select>
+      @if (courseSearch || courseId) {
+      <button
+        type="button"
+        class="course-select-clear"
+        aria-label="Xóa tìm kiếm khóa học"
+        title="Xóa tìm kiếm"
+        (mousedown)="$event.preventDefault()"
+        (click)="clearCourseFilter()">×</button>
       }
-    </select><select [(ngModel)]="status" (ngModelChange)="search()">
+    </div>
+    <select [(ngModel)]="status" (ngModelChange)="search()">
       <option value="">Mọi trạng thái</option>
-      <option value="active">Đang học</option>
-      <option value="completed">Hoàn thành</option>
+      <option value="NotStarted">Chưa bắt đầu</option>
+      <option value="InProgress">Đang học</option>
+      <option value="Completed">Hoàn thành</option>
       <option value="cancelled">Đã hủy</option>
     </select><button (click)="search()">Tìm</button>
+    <button (click)="load()" [disabled]="loading()">
+      <span nz-icon nzType="reload" nzTheme="outline"></span> Làm mới
+    </button>
   </section>
+  @if (coursesError()) {
+  <p class="error" role="alert">{{ coursesError() }}</p>
+  }
   <section class="table-wrap">
     <table>
       <thead>
@@ -35,7 +60,8 @@
           <th>Khóa học</th>
           <th>Ngày đăng ký</th>
           <th>Tiến độ</th>
-          <th>Buổi hoàn thành</th>
+          <th>Bài học hoàn thành</th>
+          <th>Bài học gần nhất</th>
           <th>Trạng thái đăng ký</th>
         </tr>
       </thead>
@@ -48,12 +74,20 @@
           <td>{{ courseName(item) }}</td>
           <td>{{ item.enrolledAt | date: "dd/MM/yyyy" }}</td>
           <td>
+            <div class="progress-overview">
+              <div class="progress-track">
+                <span [style.width.%]="progressValue(item)"></span>
+              </div>
+              <strong>{{ progressValue(item) }}%</strong>
+            </div>
             <div class="progress-cell">
               <input type="number" min="0" max="100" [ngModel]="progressDraft[item._id]"
                 (ngModelChange)="progressDraft[item._id] = $event" /><span>%</span>
             </div>
           </td>
           <td>
+            <strong>{{ item.completedLessons ?? 0 }} /
+              {{ item.totalLessons ?? 0 }}</strong>
             <input class="lessons" type="number" min="0" [ngModel]="lessonsDraft[item._id]"
               (ngModelChange)="lessonsDraft[item._id] = $event" />
             <button class="save" (click)="updateProgress(item)">
@@ -61,16 +95,21 @@
             </button>
           </td>
           <td>
+            <strong>{{ lastLessonTitle(item) }}</strong>
+            <small>{{ item.updatedAt | date: "dd/MM/yyyy HH:mm" }}</small>
+          </td>
+          <td>
             <select [ngModel]="item.status" (ngModelChange)="updateStatus(item, $event)">
-              <option value="active">Đang học</option>
-              <option value="completed">Hoàn thành</option>
+              <option value="NotStarted">Chưa bắt đầu</option>
+              <option value="InProgress">Đang học</option>
+              <option value="Completed">Hoàn thành</option>
               <option value="cancelled">Đã hủy</option>
             </select>
           </td>
         </tr>
         } @empty {
         <tr>
-          <td colspan="6">
+          <td colspan="7">
             {{ loading() ? "Đang tải..." : "Không có lượt đăng ký phù hợp." }}
           </td>
         </tr>
@@ -78,7 +117,8 @@
       </tbody>
     </table>
     <footer>
-      <span>Tổng : <span class="enrollment-footer">{{ total() }}</span> lượt đăng ký</span>
+      <span>Tổng : <span class="enrollment-footer">{{ total() }}</span> lượt đăng
+        ký</span>
       <div class="users-pagination">
         <span>Hiển thị</span>
         <nz-select class="select-footer" [(ngModel)]="pageSize" (ngModelChange)="changePageSize($event)"
